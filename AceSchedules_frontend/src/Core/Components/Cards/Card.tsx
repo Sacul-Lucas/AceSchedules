@@ -1,6 +1,8 @@
 import { useState, useRef } from 'react';
+
+import { formatCaracteristicas } from '../../Lib/Utils/Formatter.ts';
 import { CardModal } from '../Modals/cardModal.tsx';
-import { formatCaracteristicas } from '../Utils/functions/Formatter.ts';
+
 import cardStyles from '../../Css/Owned/Painel.module.css';
 
 interface PanelCardProps {

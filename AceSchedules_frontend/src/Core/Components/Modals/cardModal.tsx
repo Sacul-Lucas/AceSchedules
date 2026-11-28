@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+
 import { CardReservationModal } from './cardReservationModal.tsx';
+
 import cardModalStyles from '../../Css/Owned/Painel.module.css';
 
 interface CardModalProps {
@@ -18,7 +20,7 @@ export const CardModal: React.FC<CardModalProps> = ({
     const modalRef = useRef<HTMLDialogElement>(null);
     const equipamentsRef = useRef<HTMLUListElement>(null);
     const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
-    
+
     const openReservationModal = () => {
         setIsReservationModalOpen(true);
     };
@@ -27,7 +29,7 @@ export const CardModal: React.FC<CardModalProps> = ({
         setIsReservationModalOpen(false);
         onClose();
     };
-    
+
     useEffect(() => {
         const equipamentsList = equipamentsRef.current;
         if (equipamentsList) {
@@ -61,9 +63,9 @@ export const CardModal: React.FC<CardModalProps> = ({
                         <div className={`flex flex-col items-center justify-center align-middle lg:!w-[32dvw] 2xl:!w-[25dvw] lg:!p-[2rem_3rem] ${cardModalStyles.cardModal}`}>
                             <h1 className='lg:!text-[2rem]'>Informações {cardTitle}</h1>
                             <p className='lg:!text-[0.7rem]'>
-                                {cardCaracterísticas?.length !== undefined || 0 ? 
-                                    'Equipamentos e ferramentas disponíveis no momento:' 
-                                    : 
+                                {cardCaracterísticas?.length !== undefined || 0 ?
+                                    'Equipamentos e ferramentas disponíveis no momento:'
+                                    :
                                     'Sem equipamentos ou ferramentas disponíveis nesta sala no momento :('
                                 }
                             </p>
@@ -76,10 +78,10 @@ export const CardModal: React.FC<CardModalProps> = ({
                     </div>
                 </dialog>
             </div>
-        :
-            <CardReservationModal 
+            :
+            <CardReservationModal
                 onClose={closeReservationModal}
                 salaAlocada={salaAlocada}
-            />  
+            />
     )
 }

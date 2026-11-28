@@ -1,13 +1,21 @@
 import { useState, useEffect, useRef } from "react";
-import DatePicker from "react-datepicker";
-import { ptBR } from 'date-fns/locale';
+
 import {
-    startOfMonth, endOfMonth, isWithinInterval,
-    addHours, setHours, setMinutes
+    isWithinInterval,
+    startOfMonth,
+    endOfMonth,
+    setMinutes,
+    addHours,
+    setHours,
 } from 'date-fns';
+
 import { CreateReservationAction } from "../../Actions/CreateReservationAction";
-import { formatDateForMySQL } from "../Utils/functions/DateUtils";
+import { formatDateForMySQL } from "../../Lib/Utils/DateUtils";
 import { Toast } from 'primereact/toast';
+import { ptBR } from 'date-fns/locale';
+
+import DatePicker from "react-datepicker";
+
 import "react-datepicker/dist/react-datepicker.css";
 import reservationStyles from '../../Css/Owned/Painel.module.css';
 
@@ -209,7 +217,7 @@ export const CardReservationModal: React.FC<CardReservationModalProps> = ({
                             </div>
                         </div>
                         <div className={reservationStyles.datePickerWrapper}>
-                        {showStartPicker ? (
+                            {showStartPicker ? (
                                 <DatePicker
                                     selected={startDate || undefined}
                                     onChange={handleStartDateChange}
@@ -254,8 +262,8 @@ export const CardReservationModal: React.FC<CardReservationModalProps> = ({
                                     minDate={startDate || undefined}
                                     minTime={
                                         startDate && endDate && startDate.toDateString() === endDate.toDateString()
-                                          ? addHours(startDate, 1)
-                                          : setHours(setMinutes(new Date(), 0), 0)
+                                            ? addHours(startDate, 1)
+                                            : setHours(setMinutes(new Date(), 0), 0)
                                     }
                                     maxTime={startDate ? endOfMonth(startDate) : undefined}
 

@@ -1,15 +1,15 @@
-import { handleAlert, ResponsePopup } from "../../Core/Components/Pop-ups/ResponsePopup";
-import { PanelSidebar } from "../../Core/Components/Sidebar/PanelSidebar";
-import { AdminPopups } from "../../Core/Components/Pop-ups/AdminPopups";
-import { DefineApp } from "../../Core/Components/Utils/DefineApp";
 import React, { useEffect, useState } from "react";
+
+import { handleAlert, ResponsePopup } from "../../Core/Components/Pop-ups/ResponsePopup";
+// import { PanelSidebar } from "../../Core/Components/Sidebar/PanelSidebar";
+import { AdminPopups } from "../../Core/Components/Pop-ups/AdminPopups";
+import { AdminLayout } from "../../Core/Components/Layout/AdminLayout";
+// import { DefineApp } from "../../Core/Components/Utils/DefineApp";
 import { API_BASE_URL } from "../../Config";
 
 import adminUserStyles from '../../Core/Css/Owned/AdminRoom.module.css';
-import appAdminIcon from "../../assets/icons/admin-alt-solid.svg";
-
+// import appAdminIcon from "../../assets/icons/admin-alt-solid.svg";
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { AdminLayout } from "../../Core/Components/Layout/AdminLayout";
 
 export const Usuarios: React.FC = () => {
 
@@ -22,9 +22,9 @@ export const Usuarios: React.FC = () => {
 
     const [show, setShow] = useState(false);
     const [selectedUser, setselectedUser] = useState<any>(null);
-    const [viewMode, setViewMode] = useState(false); 
-    const [editMode, setEditMode] = useState(false); 
-    
+    const [viewMode, setViewMode] = useState(false);
+    const [editMode, setEditMode] = useState(false);
+
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
 
@@ -33,10 +33,10 @@ export const Usuarios: React.FC = () => {
 
     const loadUsuarios = async () => {
         try {
-            const response = await fetch(`${API_BASE_URL}/adminPaths/Usuarios/?nome=${encodeURIComponent(filterNome)}&email=${encodeURIComponent(filterEmail)}&user_type=${filterUserType}`, {credentials: 'include'});
+            const response = await fetch(`${API_BASE_URL}/adminPaths/Usuarios/?nome=${encodeURIComponent(filterNome)}&email=${encodeURIComponent(filterEmail)}&user_type=${filterUserType}`, { credentials: 'include' });
             if (response.ok) {
                 const data = await response.json();
-                setUsuarios(data.Usuarios || []); 
+                setUsuarios(data.Usuarios || []);
                 setTotalUsuarios(data.total || 0);
             } else {
                 console.error("Erro ao carregar dados dos Usuarios:", response.statusText);
@@ -77,7 +77,7 @@ export const Usuarios: React.FC = () => {
 
     const handleEdit = async (id: number) => {
         try {
-            const response = await fetch(`${API_BASE_URL}/adminPaths/Usuarios/Visualizar/${id}`, {credentials: 'include'});
+            const response = await fetch(`${API_BASE_URL}/adminPaths/Usuarios/Visualizar/${id}`, { credentials: 'include' });
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
@@ -107,9 +107,9 @@ export const Usuarios: React.FC = () => {
                 body: JSON.stringify(formData),
                 credentials: 'include'
             });
-    
+
             const result = await response.json();
-    
+
             if (result.success) {
                 alert(result.message);
                 loadUsuarios();
@@ -148,7 +148,7 @@ export const Usuarios: React.FC = () => {
             setError('Não foi possível fazer deletar o usuário no momento. Tente novamente mais tarde.');
             setSuccess('');
         }
-        
+
         setTimeout(() => {
             handleAlert();
         }, 50)
@@ -166,7 +166,7 @@ export const Usuarios: React.FC = () => {
                 show={show}
                 handleClose={handleClose}
                 selectedUser={selectedUser}
-                onSave={actionSave}              
+                onSave={actionSave}
             />
             <div className="relative flex flex-col flex-auto items-center">
                 <div className={`${adminUserStyles.container} mt-4 xl:!max-w-[75%] h-fit w-full`}>
@@ -181,7 +181,7 @@ export const Usuarios: React.FC = () => {
                                         <div className="">
                                             <label className="pr-2 text-black" htmlFor="nome">Nome do usuário:</label>
                                             <input
-                                                className="!text-black !border !border-black p-[0.1rem]" 
+                                                className="!text-black !border !border-black p-[0.1rem]"
                                                 type="text"
                                                 id="filter_nome"
                                                 name="filter_nome"
@@ -193,7 +193,7 @@ export const Usuarios: React.FC = () => {
                                         <div>
                                             <label className="pr-2 pl-2 text-black border-width: 2px;" htmlFor="email">Selecione o email:</label>
                                             <input
-                                                className="!text-black !border !border-black p-[0.1rem]" 
+                                                className="!text-black !border !border-black p-[0.1rem]"
                                                 type="email"
                                                 id="filter_Email"
                                                 name="filter_Email"
@@ -241,20 +241,20 @@ export const Usuarios: React.FC = () => {
                                                         <button type='button' data-id={usuario.id} className='mx-1 deleteBtn btn btn-danger btn-sm' onClick={() => actionDelete(usuario.id)} >Deletar</button>
                                                     </td>
                                                 </tr>
-                                            )):<tr><td colSpan={6}>Nenhum usuario encontrado.</td></tr>}
+                                            )) : <tr><td colSpan={6}>Nenhum usuario encontrado.</td></tr>}
                                         </tbody>
                                     </table>
-                                </div>  
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <ResponsePopup 
-                type={error ? 'error' : 'success'} 
-                title={error ? 'Erro' : 'Pronto!'} 
-                description={error || success} 
+            <ResponsePopup
+                type={error ? 'error' : 'success'}
+                title={error ? 'Erro' : 'Pronto!'}
+                description={error || success}
             />
         </AdminLayout>
     );

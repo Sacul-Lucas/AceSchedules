@@ -1,8 +1,11 @@
 import React, { FormEventHandler, useEffect, useState } from 'react';
+
+import { startOfMonth, endOfMonth, isWithinInterval, addHours } from 'date-fns';
+
+import { parseStringToDate } from '../../Lib/Utils/DateUtils';
 import { API_BASE_URL } from '../../../Config';
 import { ptBR } from 'date-fns/locale';
-import { startOfMonth, endOfMonth, isWithinInterval, addHours } from 'date-fns';
-import { parseStringToDate } from '../Utils/functions/DateUtils';
+
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
@@ -14,7 +17,7 @@ interface Sala {
 }
 
 export interface Reserva {
-  id: number; 
+  id: number;
   data: string;
   hora: string;
   idSalaAlocada: number
@@ -63,7 +66,7 @@ export const FormsReserva: React.FC<FormsReservaProps> = ({
   const handleMonthChange = (date: Date) => {
     setCurrentMonth(date);
   };
-  
+
   const handleStartDateChange = (date: Date | null) => {
     if (date) {
       setStartDate(date);
@@ -82,7 +85,7 @@ export const FormsReserva: React.FC<FormsReservaProps> = ({
   useEffect(() => {
     const fetchSalas = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/adminPaths/Salas`, {credentials: 'include'}) ;
+        const response = await fetch(`${API_BASE_URL}/adminPaths/Salas`, { credentials: 'include' });
         const data = await response.json();
 
         if (data && Array.isArray(data.salas)) {
@@ -108,10 +111,10 @@ export const FormsReserva: React.FC<FormsReservaProps> = ({
               <p id="view_nome" className="form-control">{selectedReserva?.salaAlocada}</p>
             </div>
             <div className="mb-3">
-            <label>Data e hora de início da reserva</label>
-            <p id="view_data" className="form-control">
+              <label>Data e hora de início da reserva</label>
+              <p id="view_data" className="form-control">
                 {selectedReserva ? selectedReserva.data : ''}
-            </p>
+              </p>
             </div>
             <div className="mb-3">
               <label>Data e hora do final da reserva</label>
@@ -139,20 +142,20 @@ export const FormsReserva: React.FC<FormsReservaProps> = ({
         <form id={formID} method="POST">
           <div className="modal-body">
             <div className="mb-3">
-            <label htmlFor={idSalaAlocada}>Sala Alocada</label>
-            <select className="form-control" id={idSalaAlocada} onChange={salaAction} defaultValue={selectvalue}>
-              {selectvalue && typeof selectvalue === 'string' ? (
-                <option value={selectid}>{selectvalue}</option>
-              ) : (
-                <option value="" disabled>Selecione uma sala</option>
-              )}
-              {salas.map((sala) => (
-                <option key={`${sala.id}-${sala.nome}`} value={sala.id}>
-                  {sala.nome}
-                </option>
-              ))}
-            </select>
-            
+              <label htmlFor={idSalaAlocada}>Sala Alocada</label>
+              <select className="form-control" id={idSalaAlocada} onChange={salaAction} defaultValue={selectvalue}>
+                {selectvalue && typeof selectvalue === 'string' ? (
+                  <option value={selectid}>{selectvalue}</option>
+                ) : (
+                  <option value="" disabled>Selecione uma sala</option>
+                )}
+                {salas.map((sala) => (
+                  <option key={`${sala.id}-${sala.nome}`} value={sala.id}>
+                    {sala.nome}
+                  </option>
+                ))}
+              </select>
+
             </div>
             <div className="flex flex-col mb-3">
               <label>Data e hora de início da reserva</label>

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom"
-import Swal from 'sweetalert2'
+
 import withReactContent from 'sweetalert2-react-content'
+import Swal from 'sweetalert2'
 
 interface ResponsePopupProps {
     type: 'success' | 'error';
@@ -9,7 +10,7 @@ interface ResponsePopupProps {
     description: string;
 }
 
-export let handleAlert = async () => {};
+export let handleAlert = async () => { };
 
 const MySwal = withReactContent(Swal);
 

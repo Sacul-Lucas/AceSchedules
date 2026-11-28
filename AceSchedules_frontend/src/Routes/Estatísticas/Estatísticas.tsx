@@ -1,6 +1,8 @@
-import { Chart } from 'primereact/chart';
 import { useEffect, useState } from "react";
+
 import { PanelLayout } from '../../Core/Components/Layout/PanelLayout';
+import { Chart } from 'primereact/chart';
+
 import appCalendarIcon from "../../assets/icons/calendar-alt-solid.svg";
 
 export const Estatísticas = () => {
@@ -15,19 +17,19 @@ export const Estatísticas = () => {
                 {
                     data: [540, 325, 702],
                     backgroundColor: [
-                        documentStyle.getPropertyValue('--blue-500'), 
-                        documentStyle.getPropertyValue('--yellow-500'), 
+                        documentStyle.getPropertyValue('--blue-500'),
+                        documentStyle.getPropertyValue('--yellow-500'),
                         documentStyle.getPropertyValue('--green-500')
                     ],
                     hoverBackgroundColor: [
-                        documentStyle.getPropertyValue('--blue-400'), 
-                        documentStyle.getPropertyValue('--yellow-400'), 
+                        documentStyle.getPropertyValue('--blue-400'),
+                        documentStyle.getPropertyValue('--yellow-400'),
                         documentStyle.getPropertyValue('--green-400')
                     ]
                 }
             ]
         }
-        
+
         const options = {
             plugins: {
                 legend: {

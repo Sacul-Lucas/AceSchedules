@@ -1,11 +1,12 @@
-import { FormsUsuarios, Usuario } from "../Forms/FormsUsuarios";
-import { FormsSalas, Sala} from '../Forms/FormsSala';
-import { FormsReserva, Reserva } from '../Forms/FormsReserva';
 import { Dispatch, SetStateAction, useState } from "react";
-import { formatDateForMySQL, parseDateString } from "../Utils/functions/DateUtils";
+
+import { formatDateForMySQL, parseDateString } from "../../Lib/Utils/DateUtils";
+import { FormsUsuarios, Usuario } from "../Forms/FormsUsuarios";
+import { FormsReserva, Reserva } from '../Forms/FormsReserva';
+import { FormsSalas, Sala } from '../Forms/FormsSala';
+
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
-
 
 interface AdminPopupsProps {
     idModal: string;
@@ -22,9 +23,9 @@ interface AdminPopupsProps {
     setIdSalaAlocada?: Dispatch<SetStateAction<number>>;
 }
 
-export const AdminPopups: React.FC<AdminPopupsProps> = ({  
+export const AdminPopups: React.FC<AdminPopupsProps> = ({
     idModal,
-    salaAlocada, 
+    salaAlocada,
     setSalaAlocada = null,
     formLabel,
     show,
@@ -45,21 +46,21 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
 
     const handleSave = async () => {
         if (isSaving) return; // Previne múltiplos cliques
-    
+
         setIsSaving(true); // Desativa o botão de salvar
-    
+
         try {
             if (location.pathname === '/AceSchedules/Reservas') {
                 const dataAgendamentoInicial = (document.getElementById(idModal === 'Editmodal' ? 'EditData' : 'AddData') as HTMLInputElement)?.value;
                 const dataAgendamentoFinal = (document.getElementById(idModal === 'Editmodal' ? 'EditHora' : 'AddHora') as HTMLInputElement)?.value;
-    
+
                 const formData = {
                     id: selectedReserva?.id || null,
                     salaAlocada: (document.getElementById(idModal === 'Editmodal' ? 'EditSalaAlocada' : 'AddSalaAlocada') as HTMLSelectElement)?.value || '',
                     dataAgendamentoInicial: formatDateForMySQL(parseDateString(dataAgendamentoInicial)) || '',
                     dataAgendamentoFinal: formatDateForMySQL(parseDateString(dataAgendamentoFinal)) || ''
                 };
-    
+
                 await onSave(formData);
             } else if (location.pathname === '/AceSchedules/Usuarios') {
                 const formData = {
@@ -71,14 +72,14 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
                     cnpj: (document.getElementById(idModal === 'Editmodal' ? 'EditCNPJ' : 'AddCNPJ') as HTMLInputElement)?.value || '',
                     usertype: (document.getElementById(idModal === 'Editmodal' ? 'EditUserType' : 'AddUserType') as HTMLSelectElement)?.value || ''
                 };
-    
+
                 await onSave(formData);
             } else if (location.pathname === '/AceSchedules/Salas') {
                 const formData = new FormData();
 
                 const backImgInput = document.getElementById(idModal === 'Editmodal' ? 'EditIMG' : 'AddIMG') as HTMLInputElement;
                 const backImgFile = backImgInput?.files ? backImgInput.files[0] : null;
-                
+
                 if (backImgFile) {
                     formData.append('backImg', backImgFile);
                 }
@@ -97,54 +98,54 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
             setIsSaving(false); // Reativa o botão de salvar
         }
     };
-    
+
     const renderForm = () => {
         switch (location.pathname) {
             case '/AceSchedules/Salas':
                 if (idModal === "Editmodal") {
                     return (
-                       <FormsSalas
-                          formVER={true}
-                          formID={'Edit'}
-                          idName={'EditSala'}
-                          idDescription={'EditDescription'}
-                          idIMG={'EditIMG'}
-                          idCaract={'EditCaract'}
-                          idStatus={'EditStatus'}
-                          edit={true}
-                          block={true} 
-                          onStatusChange={handleStatusChange}
-                          selectedSala={selectedSala!}
-                       />
+                        <FormsSalas
+                            formVER={true}
+                            formID={'Edit'}
+                            idName={'EditSala'}
+                            idDescription={'EditDescription'}
+                            idIMG={'EditIMG'}
+                            idCaract={'EditCaract'}
+                            idStatus={'EditStatus'}
+                            edit={true}
+                            block={true}
+                            onStatusChange={handleStatusChange}
+                            selectedSala={selectedSala!}
+                        />
                     );
                 } else if (idModal === "Viewmodal") {
                     return (
-                       <FormsSalas
-                           formVER={false}
-                           formID={'View'}
-                           idName={'ViewSala'}
-                           idDescription={'ViewDescription'}
-                           idIMG={'ViewIMG'}
-                           idCaract={'ViewCaract'}
-                           idStatus={'ViewStatus'}
-                           edit={false}
-                           block={false} 
-                           selectedSala={selectedSala!}
-                       />
+                        <FormsSalas
+                            formVER={false}
+                            formID={'View'}
+                            idName={'ViewSala'}
+                            idDescription={'ViewDescription'}
+                            idIMG={'ViewIMG'}
+                            idCaract={'ViewCaract'}
+                            idStatus={'ViewStatus'}
+                            edit={false}
+                            block={false}
+                            selectedSala={selectedSala!}
+                        />
                     );
                 } else {
                     return (
                         <FormsSalas
-                           formVER={true}
-                           formID={'Add'}
-                           idName={'AddSala'}
-                           idDescription={'AddDescription'}
-                           idIMG={'AddIMG'}
-                           idCaract={'AddCaract'}
-                           idStatus={'AddStatus'}
-                           edit={false}
-                           block={false} 
-                           selectedSala={null}                     
+                            formVER={true}
+                            formID={'Add'}
+                            idName={'AddSala'}
+                            idDescription={'AddDescription'}
+                            idIMG={'AddIMG'}
+                            idCaract={'AddCaract'}
+                            idStatus={'AddStatus'}
+                            edit={false}
+                            block={false}
+                            selectedSala={null}
                         />
                     );
                 }
@@ -159,9 +160,9 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
                             idHora={'EditHora'}
                             edit={false}
                             selectedReserva={selectedReserva!}
-                            selectvalue={salaAlocada!}      
-                            salaAction={setSalaAlocada} 
-                            selectid={idSalaAlocada}            
+                            selectvalue={salaAlocada!}
+                            salaAction={setSalaAlocada}
+                            selectid={idSalaAlocada}
                         />
                     );
                 } else if (idModal === "Viewmodal") {
@@ -173,23 +174,23 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
                             idData={'ViewData'}
                             idHora={'ViewHora'}
                             edit={false}
-                            selectedReserva={selectedReserva!} selectvalue={""}                        
+                            selectedReserva={selectedReserva!} selectvalue={""}
                         />
                     );
                 } else {
-                return (
-                    <FormsReserva
-                        formVER={true}
-                        formID={'Add'}
-                        idSalaAlocada={'AddSalaAlocada'}
-                        idData={'AddData'}
-                        idHora={'AddHora'}
-                        edit={false}
-                        selectedReserva={null}
-                        selectvalue={""}                        
-                    />
-                );
-            }
+                    return (
+                        <FormsReserva
+                            formVER={true}
+                            formID={'Add'}
+                            idSalaAlocada={'AddSalaAlocada'}
+                            idData={'AddData'}
+                            idHora={'AddHora'}
+                            edit={false}
+                            selectedReserva={null}
+                            selectvalue={""}
+                        />
+                    );
+                }
             case '/AceSchedules/Usuarios':
                 if (idModal === "Editmodal") {
                     return (
@@ -257,13 +258,13 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
                 <Modal.Body>
                     {renderForm()}
                 </Modal.Body>
-                
+
                 <Modal.Footer>
                     <Button variant="secondary" onClick={handleClose}>Fechar</Button>
                     {idModal !== "Viewmodal" && (
-                    <Button variant="primary" onClick={handleSave} disabled={isSaving}>
-                        {isSaving ? 'Salvando...' : 'Salvar'}
-                    </Button>
+                        <Button variant="primary" onClick={handleSave} disabled={isSaving}>
+                            {isSaving ? 'Salvando...' : 'Salvar'}
+                        </Button>
                     )}
                 </Modal.Footer>
             </Modal>

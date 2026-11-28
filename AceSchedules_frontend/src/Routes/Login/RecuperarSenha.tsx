@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+
 import { DefineApp } from '../../Core/Components/Utils/DefineApp';
 import { API_BASE_URL } from '../../Config';
+
 import appUserIcon from '../../assets/icons/user-circle-solid.svg';
 
 const PasswordRecovery: React.FC = () => {
@@ -34,75 +36,75 @@ const PasswordRecovery: React.FC = () => {
 
   return (
     <DefineApp appTitle='Ace Schedules - Recuperação de senha' appIcon={appUserIcon}>
-        <div className="sticky top-0 z-auto w-full h-full">
-            <h1>Recuperação de senha</h1>
-            
-            {/* Alternador entre Email e Telefone */}
-            <div>
-                <button
-                onClick={() => handleRecoveryOptionChange('email')}
-                style={{ 
-                    backgroundColor: recoveryOption === 'email' ? '#007bff' : '#ccc', 
-                    color: recoveryOption === 'email' ? '#fff' : '#000',
-                    padding: '10px',
-                    marginRight: '10px'
-                }}
-                >
-                Recuperar via E-mail
-                </button>
-                <button
-                onClick={() => handleRecoveryOptionChange('phone')}
-                style={{
-                    backgroundColor: recoveryOption === 'phone' ? '#007bff' : '#ccc',
-                    color: recoveryOption === 'phone' ? '#fff' : '#000',
-                    padding: '10px'
-                }}
-                >
-                Recuperar via Telefone
-                </button>
-            </div>
+      <div className="sticky top-0 z-auto w-full h-full">
+        <h1>Recuperação de senha</h1>
 
-            {/* Formulário Dinâmico com base na opção */}
-            {recoveryOption === 'email' ? (
-                <div>
-                <label htmlFor="email">Digite seu E-mail</label>
-                <input
-                    type="email"
-                    id="email"
-                    value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="seuemail@exemplo.com"
-                    style={{ width: '100%', padding: '10px', marginBottom: '20px' }}
-                />
-                </div>
-            ) : (
-                <div>
-                <label htmlFor="phone">Digite seu Telefone</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="(XX) XXXXX-XXXX"
-                    style={{ width: '100%', padding: '10px', marginBottom: '20px' }}
-                />
-                </div>
-            )}
-
-            {/* Botão de Submissão */}
-            <button
-                onClick={handleSubmit}
-                style={{
-                backgroundColor: '#28a745',
-                color: '#fff',
-                padding: '10px 20px',
-                border: 'none',
-                cursor: 'pointer'
-                }}
-            >
-                Enviar Recuperação de Senha
-            </button>
+        {/* Alternador entre Email e Telefone */}
+        <div>
+          <button
+            onClick={() => handleRecoveryOptionChange('email')}
+            style={{
+              backgroundColor: recoveryOption === 'email' ? '#007bff' : '#ccc',
+              color: recoveryOption === 'email' ? '#fff' : '#000',
+              padding: '10px',
+              marginRight: '10px'
+            }}
+          >
+            Recuperar via E-mail
+          </button>
+          <button
+            onClick={() => handleRecoveryOptionChange('phone')}
+            style={{
+              backgroundColor: recoveryOption === 'phone' ? '#007bff' : '#ccc',
+              color: recoveryOption === 'phone' ? '#fff' : '#000',
+              padding: '10px'
+            }}
+          >
+            Recuperar via Telefone
+          </button>
         </div>
+
+        {/* Formulário Dinâmico com base na opção */}
+        {recoveryOption === 'email' ? (
+          <div>
+            <label htmlFor="email">Digite seu E-mail</label>
+            <input
+              type="email"
+              id="email"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="seuemail@exemplo.com"
+              style={{ width: '100%', padding: '10px', marginBottom: '20px' }}
+            />
+          </div>
+        ) : (
+          <div>
+            <label htmlFor="phone">Digite seu Telefone</label>
+            <input
+              type="tel"
+              id="phone"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="(XX) XXXXX-XXXX"
+              style={{ width: '100%', padding: '10px', marginBottom: '20px' }}
+            />
+          </div>
+        )}
+
+        {/* Botão de Submissão */}
+        <button
+          onClick={handleSubmit}
+          style={{
+            backgroundColor: '#28a745',
+            color: '#fff',
+            padding: '10px 20px',
+            border: 'none',
+            cursor: 'pointer'
+          }}
+        >
+          Enviar Recuperação de Senha
+        </button>
+      </div>
     </DefineApp>
   );
 };

@@ -1,33 +1,44 @@
-import { SetStateAction, useState } from 'react';
-import { AuthForm } from '../../Core/Components/Forms/AuthForm.tsx';
+import { ChangeEvent, useState } from 'react';
+
 import { handleAlert, ResponsePopup } from '../../Core/Components/Pop-ups/ResponsePopup.tsx';
-import { DefineApp } from '../../Core/Components/Utils/DefineApp.tsx';
 import { RegisterUserAction } from '../../Core/Actions/RegisterUserAction.ts';
+import { registerFormSchema } from '../../Core/Lib/Utils/AuthFormSchema.ts';
+import { DefineApp } from '../../Core/Components/Utils/DefineApp.tsx';
+import { AuthForm } from '../../Core/Components/Forms/AuthForm.tsx';
+
 import authStyles from "../../Core/Css/Owned/Auth.module.css";
 import etpcLogo from '../../assets/img/Logo_etpc.png';
 import appIcon from '../../assets/icons/user-circle-solid.svg';
 
 export const Cadastro = () => {
-    const [usuario, setUser] = useState('');
-    const [telefone, setTel] = useState('');
-    const [cnpj, setCnpj] = useState('');
-    const [email, setEmail] = useState('');
-    const [senha, setSenha] = useState('');
-    const [usertype, setUserType] = useState('Empresa');
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
+
+    const [formData, setFormData] = useState({
+        usuario: "",
+        telefone: "",
+        cnpj: "",
+        email: "",
+        senha: "",
+        usertype: "Empresa"
+    });
+
+    const [formErrors, setFormErrors] = useState({});
 
     const handleSubmit = async (e: { preventDefault: () => void; }) => {
         e.preventDefault();
 
-        const regRes = await RegisterUserAction.execute({
-            usuario,
-            telefone,
-            cnpj,
-            email,
-            senha,
-            usertype
-        });
+        const formResult = registerFormSchema.safeParse(formData);
+
+        if (!formResult.success) {
+            const fieldErrors = formResult.error.flatten().fieldErrors;
+            setFormErrors(fieldErrors);
+            return;
+        }
+
+        setFormErrors({});
+
+        const regRes = await RegisterUserAction.execute(formData)
 
         const message = regRes.data;
 
@@ -69,12 +80,43 @@ export const Cadastro = () => {
                 formAction={handleSubmit}
                 formBttTitle={'Criar conta'}
                 formMethod={'POST'}
-                userAction={(e: { target: { value: SetStateAction<string>; }; }) => setUser(e.target.value)}
-                telAction={(e: { target: { value: SetStateAction<string>; }; }) => setTel(e.target.value!)}
-                cnpjAction={(e: { target: { value: SetStateAction<string>; }; }) => setCnpj(e.target.value)}
-                emailAction={(e: { target: { value: SetStateAction<string>; }; }) => setEmail(e.target.value)}
-                senhaAction={(e: { target: { value: SetStateAction<string>; }; }) => setSenha(e.target.value)}
-                typeAction={(e: { target: { value: SetStateAction<string>; }; }) => setUserType(e.target.value)}
+                userAction={(e: ChangeEvent<HTMLInputElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        usuario: e.target.value
+                    }))
+                }
+                telAction={(e: ChangeEvent<HTMLInputElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        telefone: e.target.value
+                    }))
+                }
+                cnpjAction={(e: ChangeEvent<HTMLInputElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        cnpj: e.target.value
+                    }))
+                }
+                emailAction={(e: ChangeEvent<HTMLInputElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        email: e.target.value
+                    }))
+                }
+                senhaAction={(e: ChangeEvent<HTMLInputElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        senha: e.target.value
+                    }))
+                }
+                typeAction={(e: ChangeEvent<HTMLSelectElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        usertype: e.target.value
+                    }))
+                }
+                authFormErrors={formErrors}
             />
 
             <ResponsePopup

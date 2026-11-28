@@ -1,7 +1,8 @@
-import { PanelSidebar } from "../Sidebar/PanelSidebar";
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { Navbar } from "../Navbar/Navbar";
+
+import { PanelSidebar } from "../Sidebar/PanelSidebar";
 
 export const PanelBody = () => {
   const [sidebarVisible, setSidebarVisible] = useState<boolean>(() => {

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { AdminPopups } from '../../Core/Components/Pop-ups/AdminPopups';
+
 import { handleAlert, ResponsePopup } from "../../Core/Components/Pop-ups/ResponsePopup";
+import { AdminPopups } from '../../Core/Components/Pop-ups/AdminPopups';
+import { AdminLayout } from "../../Core/Components/Layout/AdminLayout";
 import { API_BASE_URL } from "../../Config";
+
 import adminSalasStyles from '../../Core/Css/Owned/AdminRoom.module.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { AdminLayout } from "../../Core/Components/Layout/AdminLayout";
 
 export const Salas: React.FC = () => {
     const [salas, setSalas] = useState<any[]>([]);
@@ -34,7 +36,7 @@ export const Salas: React.FC = () => {
 
     const handleView = async (id: number) => {
         try {
-            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas/Visualizar/${id}`, {credentials: 'include'});
+            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas/Visualizar/${id}`, { credentials: 'include' });
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
@@ -45,7 +47,7 @@ export const Salas: React.FC = () => {
                         status: data.data.status,
                         backImg: data.data.backImg,
                         caracteristicas: data.data.caracteristicas,
-                      };
+                    };
                     setSelectedSala(adjustedData);
                 } else {
                     alert(data.message);
@@ -63,7 +65,7 @@ export const Salas: React.FC = () => {
 
     const handleEdit = async (id: number) => {
         try {
-            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas/Visualizar/${id}`, {credentials: 'include'});
+            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas/Visualizar/${id}`, { credentials: 'include' });
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
@@ -95,10 +97,10 @@ export const Salas: React.FC = () => {
         formData.forEach((value: any, key: string) => {
             console.log(`Chave: ${key}, Valor: ${value}`);
         });
-    
+
         // Verificar especificamente o arquivo enviado
         console.log('Arquivo de imagem:', formData.get('backImg'));
-    
+
         try {
             const endpoint = editMode ? `${API_BASE_URL}/adminPaths/Salas/Editar` : `${API_BASE_URL}/adminPaths/Salas/Criar`;
             const response = await fetch(endpoint, {
@@ -106,15 +108,15 @@ export const Salas: React.FC = () => {
                 body: formData, // Envia o FormData diretamente
                 credentials: 'include'
             });
-    
+
             // Verifique a resposta do servidor
             const responseText = await response.text();
             console.log('Resposta do servidor:', responseText); // Log da resposta
-    
+
             if (!response.ok) {
                 throw new Error(responseText || `Erro HTTP: ${response.status}`);
             }
-    
+
             if (responseText) {
                 const data = JSON.parse(responseText);
                 console.log('Sala salva com sucesso:', data);
@@ -124,15 +126,15 @@ export const Salas: React.FC = () => {
             } else {
                 throw new Error('Resposta vazia do servidor');
             }
-    
+
         } catch (error) {
             // Lidar com erro de tipo unknown
             let errorMessage = 'Ocorreu um erro desconhecido';
-    
+
             if (error instanceof Error) {
                 errorMessage = error.message;  // Pega a mensagem de erro
             }
-    
+
             console.error('Erro ao salvar sala:', errorMessage);
             alert(`Erro: ${errorMessage}`);
         }
@@ -140,7 +142,7 @@ export const Salas: React.FC = () => {
 
     const loadSalas = async () => {
         try {
-            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas?filter_nome=${encodeURIComponent(filterNome)}&apenas_bloqueadas=${apenasBloqueadas}`, {credentials: 'include'});
+            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas?filter_nome=${encodeURIComponent(filterNome)}&apenas_bloqueadas=${apenasBloqueadas}`, { credentials: 'include' });
             if (response.ok) {
                 const data = await response.json();
                 setSalas(data.salas);
@@ -180,7 +182,7 @@ export const Salas: React.FC = () => {
             setError('Não foi possível fazer deletar a sala no momento. Tente novamente mais tarde.');
             setSuccess('');
         }
-        
+
         setTimeout(() => {
             handleAlert();
         }, 50)
@@ -198,7 +200,7 @@ export const Salas: React.FC = () => {
                 selectedSala={selectedSala}
                 show={show}
                 handleClose={handleClose}
-                onSave={actionSave}     
+                onSave={actionSave}
             />
 
             <div className="relative flex flex-col flex-auto items-center">
@@ -217,21 +219,21 @@ export const Salas: React.FC = () => {
                                         <button type="button" onClick={handleAdd} className="btn btn-primary float-end">Adicionar sala</button>
                                         <div className="flex items-center justify-start pt-3 text-lg align-middle w-100">
                                             <label className="pr-2 !m-0 text-black" htmlFor="filter_nome">Nome da sala:</label>
-                                            <input 
-                                                className="pl-2 !text-black !border !border-black !h-7 p-[0.1rem]" 
-                                                type="text" 
-                                                id="filter_nome" 
-                                                name="filter_nome" 
-                                                autoComplete="OFF" 
+                                            <input
+                                                className="pl-2 !text-black !border !border-black !h-7 p-[0.1rem]"
+                                                type="text"
+                                                id="filter_nome"
+                                                name="filter_nome"
+                                                autoComplete="OFF"
                                                 value={filterNome}
                                                 onChange={(e) => setFilterNome(e.target.value)}
                                             />
                                             <label htmlFor="apenas_bloqueadas" className="pl-2 pr-2 !m-0 text-black">Mostrar apenas bloqueadas</label>
-                                            <input 
-                                                className="!text-black !border !border-black !h-7 p-[0.1rem]" 
-                                                type="checkbox" 
-                                                id="apenas_bloqueadas" 
-                                                name="apenas_bloqueadas" 
+                                            <input
+                                                className="!text-black !border !border-black !h-7 p-[0.1rem]"
+                                                type="checkbox"
+                                                id="apenas_bloqueadas"
+                                                name="apenas_bloqueadas"
                                                 checked={apenasBloqueadas}
                                                 onChange={(e) => setApenasBloqueadas(e.target.checked)}
                                             />
@@ -269,11 +271,11 @@ export const Salas: React.FC = () => {
                     </div>
                 </div>
             </div>
-            
-            <ResponsePopup 
-                type={error ? 'error' : 'success'} 
-                title={error ? 'Erro' : 'Pronto!'} 
-                description={error || success} 
+
+            <ResponsePopup
+                type={error ? 'error' : 'success'}
+                title={error ? 'Erro' : 'Pronto!'}
+                description={error || success}
             />
         </AdminLayout>
     );
