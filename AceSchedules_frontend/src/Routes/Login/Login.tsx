@@ -1,27 +1,41 @@
-import { SetStateAction, useState } from 'react';
-import { AuthForm } from '../../Core/Components/Forms/AuthForm.tsx';
+import { ChangeEvent, useState } from 'react';
+
 import { ResponsePopup, handleAlert } from '../../Core/Components/Pop-ups/ResponsePopup.tsx';
+import { authFormSchema } from '../../Core/Lib/Utils/AuthFormSchema.ts';
 import { AuthUserAction } from '../../Core/Actions/AuthUserAction.ts';
 import { DefineApp } from '../../Core/Components/Utils/DefineApp.tsx';
+import { AuthForm } from '../../Core/Components/Forms/AuthForm.tsx';
+
+import appUserIcon from '../../assets/icons/user-circle-solid.svg';
 import authStyles from "../../Core/Css/Owned/Auth.module.css";
 import etpcLogo from '../../assets/img/Logo_etpc.png';
-import appUserIcon from '../../assets/icons/user-circle-solid.svg';
 
 export const Login = () => {
-    const [email, setEmail] = useState('');
-    const [senha, setSenha] = useState('');
-    const [usertype, setUserType] = useState('Empresa');
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
+
+    const [formData, setFormData] = useState({
+        email: "",
+        senha: "",
+        usertype: "Empresa"
+    });
+
+    const [formErrors, setFormErrors] = useState({});
 
     const handleSubmit = async (e: { preventDefault: () => void }) => {
         e.preventDefault();
 
-        const authRes = await AuthUserAction.execute({
-            email,
-            senha,
-            usertype
-        });
+        const formResult = authFormSchema.safeParse(formData);
+
+        if (!formResult.success) {
+            const fieldErrors = formResult.error.flatten().fieldErrors;
+            setFormErrors(fieldErrors);
+            return;
+        }
+
+        setFormErrors({});
+
+        const authRes = await AuthUserAction.execute(formData);
 
         const message = authRes.data;
 
@@ -63,9 +77,25 @@ export const Login = () => {
                 formAction={handleSubmit}
                 formBttTitle="Entrar"
                 formMethod="POST"
-                emailAction={(e: { target: { value: SetStateAction<string> } }) => setEmail(e.target.value)}
-                senhaAction={(e: { target: { value: SetStateAction<string> } }) => setSenha(e.target.value)}
-                typeAction={(e: { target: { value: SetStateAction<string> } }) => setUserType(e.target.value)}
+                emailAction={(e: ChangeEvent<HTMLInputElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        email: e.target.value
+                    }))
+                }
+                senhaAction={(e: ChangeEvent<HTMLInputElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        senha: e.target.value
+                    }))
+                }
+                typeAction={(e: ChangeEvent<HTMLSelectElement>) =>
+                    setFormData(prev => ({
+                        ...prev,
+                        usertype: e.target.value
+                    }))
+                }
+                authFormErrors={formErrors}
             />
 
             <ResponsePopup

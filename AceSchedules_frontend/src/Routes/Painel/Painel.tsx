@@ -1,20 +1,21 @@
+import { useEffect, useState } from "react";
+
 import { PanelLayout } from "../../Core/Components/Layout/PanelLayout";
 import { Card } from "../../Core/Components/Cards/Card";
-import { useEffect, useState } from "react";
 import { API_BASE_URL } from "../../Config";
 
-import painelStyles from "../../Core/Css/Owned/Painel.module.css";
 import appCalendarIcon from "../../assets/icons/calendar-alt-solid.svg";
+import painelStyles from "../../Core/Css/Owned/Painel.module.css";
 
 export const Painel = () => {
     const [salas, setSalas] = useState<any[]>([])
-    const [loading, setLoading] = useState(false); 
+    const [loading, setLoading] = useState(false);
 
     const loadSalas = async () => {
         setLoading(true)
 
         try {
-            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas`, {credentials: 'include'});
+            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas`, { credentials: 'include' });
             if (response.ok) {
                 const data = await response.json();
                 setSalas(data.salas);

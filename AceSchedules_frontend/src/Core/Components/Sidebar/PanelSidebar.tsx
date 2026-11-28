@@ -1,9 +1,10 @@
 import { useRef, SetStateAction, Dispatch, useState, useEffect, ReactNode, useLayoutEffect } from 'react';
+
 import { GetUsertypeAction } from '../../Actions/GetUserTypeAction';
 import { GetUsernameAction } from '../../Actions/GetUsernameAction';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { UserLogoutAction } from '../../Actions/UserLogoutAction';
-import { getInitials } from '../Utils/functions/Formatter';
+import { getInitials } from '../../Lib/Utils/Formatter';
 import { MdOutlineMeetingRoom } from 'react-icons/md';
 import { ScrollPanel } from 'primereact/scrollpanel';
 import { StyleClass } from 'primereact/styleclass';
@@ -18,15 +19,15 @@ import logoAce from '../../../assets/img/Logo - Ace Schedules.jpg';
 import panelSidebarStyles from '../../Css/Owned/Painel.module.css';
 
 interface PanelSidebarProps {
-    visible?: boolean, 
+    visible?: boolean,
     setVisible?: Dispatch<SetStateAction<boolean>>,
     isFixed?: boolean,
     children: ReactNode,
     canAnimate: boolean
 }
 
-export const PanelSidebar: React.FC<PanelSidebarProps> = ({ 
-    visible, 
+export const PanelSidebar: React.FC<PanelSidebarProps> = ({
+    visible,
     setVisible,
     isFixed,
     children,
@@ -45,9 +46,9 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
 
     const sidebarLockedState = localStorage.getItem('isSidebarLocked')
     const [isSidebarLocked, setIsSidebarLocked] = useState(
-        sidebarLockedState ? 
-        sidebarLockedState === 'true' ? true : false 
-        : true
+        sidebarLockedState ?
+            sidebarLockedState === 'true' ? true : false
+            : true
     );
 
     const lockSidebar = () => {
@@ -83,21 +84,21 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
 
     const handleGetUsertype = async () => {
         const getUsertypeRes = await GetUsertypeAction.execute();
-        
+
         const usertypeMessage = getUsertypeRes.data;
-        
+
         switch (getUsertypeRes.status) {
             case 'SUCCESS':
                 setUsertype(usertypeMessage);
                 break;
-    
+
             case 'USER_NOT_FOUND':
                 navigate('/Login')
                 break;
             case 'UNKNOWN':
                 navigate('/Login')
                 break;
-    
+
             default:
                 break;
         }
@@ -105,9 +106,9 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
 
     const handleGetUsername = async () => {
         const getUsernameRes = await GetUsernameAction.execute();
-        
+
         const usernameMessage = getUsernameRes.data;
-        
+
         switch (getUsernameRes.status) {
             case 'SUCCESS':
                 setUsername(usernameMessage);
@@ -141,7 +142,7 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
     }, [sidebarLockedState, isFixed]);
 
     useLayoutEffect(() => {
-      setMounted(true);
+        setMounted(true);
     }, []);
 
     if (!mounted) return null;
@@ -166,7 +167,7 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
                                 <div className="flex h-full flex-column">
                                     <div className="flex flex-shrink-0 px-4 pt-3 align-items-center justify-content-between">
                                         <span className="inline-flex gap-2 align-items-center">
-                                            <img src={logoAce} alt="hugenerd" width="40" height="40" className="mr-1 rounded-full"/>
+                                            <img src={logoAce} alt="hugenerd" width="40" height="40" className="mr-1 rounded-full" />
                                             <span className="text-2xl font-semibold text-blue-500">Ace Schedules</span>
                                         </span>
                                         <span>
@@ -199,7 +200,7 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
                                                                 <span className="font-medium">Página principal</span>
                                                                 <Ripple />
                                                             </Link>
-                        
+
                                                             <Link className={`flex w-full p-3 transition-colors cursor-pointer p-ripple align-items-center border-round text-700 ${location.pathname === '/Painel' ? 'bg-[#007bff] text-white' : 'hover:surface-100'} transition-duration-150 !no-underline`} to={'/Painel'}>
                                                                 <i className="mr-2 pi pi-calendar"></i>
                                                                 <span className="font-medium">Reserva de salas</span>
@@ -208,7 +209,7 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
                                                             {usertype === 'Administrador' && (
                                                                 <>
                                                                     <Link className={`flex w-full p-3 transition-colors cursor-pointer p-ripple align-items-center border-round text-700 ${location.pathname === '/Salas' ? 'bg-[#007bff] text-white' : 'hover:surface-100'} transition-duration-150 !no-underline`} to={'/Salas'}>
-                                                                        <MdOutlineMeetingRoom className='mr-2 pi'/>
+                                                                        <MdOutlineMeetingRoom className='mr-2 pi' />
                                                                         <span className="font-medium">Administração de salas</span>
                                                                         <Ripple />
                                                                     </Link>
@@ -319,7 +320,7 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
                                                         </li>
 
                                                         <li>
-                                                            <a className="flex w-full p-3 transition-colors p-ripple align-items-center border-round text-700 hover:surface-100 transition-duration-150" onClick={handleLogout}>
+                                                            <a className="flex w-full p-3 transition-colors p-ripple align-items-center border-round text-700 hover:surface-100 transition-duration-150 cursor-pointer" onClick={handleLogout}>
                                                                 <i className="mr-2 pi pi-sign-out"></i>
                                                                 <span className="font-medium">Sair</span>
                                                                 <Ripple />
@@ -335,13 +336,13 @@ export const PanelSidebar: React.FC<PanelSidebarProps> = ({
                                         <div className="flex gap-2 p-3 m-3 transition-colors align-items-center border-round text-700 transition-duration-150 p-ripple">
                                             <Avatar className='items-center justify-center align-middle bg-blue-500 text-slate-100' label={getInitials(username)} shape="circle" />
                                             <span className="font-bold">{username}</span>
-                                            <button className='justify-end ml-auto' onClick={isFixed ? () => {} : lockSidebar}>
+                                            <button className='justify-end ml-auto' onClick={isFixed ? () => { } : lockSidebar}>
                                                 {
-                                                    isFixed 
-                                                        ? <FaLock/> 
-                                                        : sidebarLockedState === 'true' 
-                                                            ? <FaLock/> 
-                                                            : <FaUnlock/>
+                                                    isFixed
+                                                        ? <FaLock />
+                                                        : sidebarLockedState === 'true'
+                                                            ? <FaLock />
+                                                            : <FaUnlock />
                                                 }
                                             </button>
                                         </div>

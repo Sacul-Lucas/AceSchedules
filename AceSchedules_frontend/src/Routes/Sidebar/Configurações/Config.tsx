@@ -1,12 +1,13 @@
-import { getInitials, stringToColor } from "../../../Core/Components/Utils/functions/Formatter";
-import { VisualizarActionConfig } from "../../../Core/Actions/VisualizarActionConfig";
-import { API_BASE_URL } from "../../../Config";
 import { useNavigate } from "react-router-dom";
 import { Message } from 'primereact/message';
 import { useEffect, useState } from "react";
 import { Avatar } from "primereact/avatar";
 import { IMaskInput } from "react-imask";
+
+import { VisualizarActionConfig } from "../../../Core/Actions/VisualizarActionConfig";
+import { getInitials, stringToColor } from "../../../Core/Lib/Utils/Formatter";
 import { PanelLayout } from "../../../Core/Components/Layout/PanelLayout";
+import { API_BASE_URL } from "../../../Config";
 
 import appCalendarIcon from "../../../assets/icons/calendar-alt-solid.svg";
 
@@ -52,21 +53,21 @@ export const Config = () => {
 
     const handleInputChange = (e: any) => {
         const { name, value } = e.target;
-    
+
         // Remover o erro específico do campo
         setFieldErrors((prevErrors: any) => ({
             ...prevErrors,
             [name]: undefined,  // Limpa o erro específico
         }));
-    
+
         setFormValues({ ...formValues, [name]: value });
     };
-    
+
     const actionSave = async () => {
         try {
             const endpoint = `${API_BASE_URL}/userAuth/Editconfig`;
             const { usuario, email, senha, telefone, cnpj } = formValues;
-    
+
             const response = await fetch(endpoint, {
                 method: 'POST',
                 headers: {
@@ -75,12 +76,12 @@ export const Config = () => {
                 body: JSON.stringify({ usuario, email, senha, telefone, cnpj }),
                 credentials: 'include'
             });
-    
+
             const result = await response.json();
-    
+
             setError('');
             setSuccess('');
-    
+
             if (result.success) {
                 setSuccess(result.message);
                 handleGetSelectedUser();
@@ -132,7 +133,7 @@ export const Config = () => {
                                     onChange={handleInputChange}
                                     required
                                 />
-                                {fieldErrors.usuario && <Message severity="error" text={fieldErrors.usuario}/>}                                                            
+                                {fieldErrors.usuario && <Message severity="error" text={fieldErrors.usuario} />}
                             </div>
                             <div className="mb-3 w-full">
                                 <label htmlFor="emailConfig" className="block text-sm font-medium text-gray-700">Email:</label>
@@ -145,7 +146,7 @@ export const Config = () => {
                                     value={formValues.email || ""}
                                     onChange={handleInputChange}
                                 />
-                                {fieldErrors.email && <Message severity ="error" text={fieldErrors.email} />}                             
+                                {fieldErrors.email && <Message severity="error" text={fieldErrors.email} />}
                             </div>
                             <div className="mb-3 relative w-full">
                                 <label htmlFor="senhaConfig" className="block text-sm font-medium text-gray-700">
@@ -167,7 +168,7 @@ export const Config = () => {
                                 >
                                     <i className={`pi ${showPassword ? 'pi-eye-slash' : 'pi-eye'}`}></i>
                                 </button>
-                                {fieldErrors.senha && <Message severity ="error" text={fieldErrors.senha} />}                                                            
+                                {fieldErrors.senha && <Message severity="error" text={fieldErrors.senha} />}
                             </div>
                             <div className="mb-3 w-full">
                                 <label htmlFor="tellConfig" className="block text-sm font-medium text-gray-700">Contato:</label>
@@ -192,7 +193,7 @@ export const Config = () => {
                                     }}
                                     required
                                 />
-                                {fieldErrors.telefone && <Message severity ="error" text={fieldErrors.telefone} />}                                                                               
+                                {fieldErrors.telefone && <Message severity="error" text={fieldErrors.telefone} />}
                             </div>
                             <div className="mb-3 w-full">
                                 <label htmlFor="cnpjConfig" className="block text-sm font-medium text-gray-700">CNPJ:</label>
@@ -210,13 +211,13 @@ export const Config = () => {
                                     onChange={handleInputChange}
                                     required
                                 />
-                                {fieldErrors.cnpj && <Message severity ="error" text={fieldErrors.cnpj} />}                                                                                                  
+                                {fieldErrors.cnpj && <Message severity="error" text={fieldErrors.cnpj} />}
                             </div>
                             <div className="relative">
                                 {success && <Message className="absolute text-4xl w-fit mt-[1.2rem] overflow-hidden custom-messages" severity="success" text={success} />}
                                 {error && <Message className="absolute text-4xl w-fit mt-[1.2rem] overflow-hidden custom-messages" severity="error" text={error} />}
                             </div>
-                                
+
                         </div>
                         <div className="flex place-self-stretch mt-4 space-x-4 pt-3">
                             <button

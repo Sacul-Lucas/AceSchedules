@@ -1,14 +1,17 @@
 import { FaInstagram, FaLinkedin, FaSquareFacebook } from "react-icons/fa6"
+
 import moment from 'moment';
-import footerStyles from '../../Css/Owned/Painel.module.css';
+
 import logoFooterWhite from '../../../assets/img/logo-footer-white.png';
 import logoAce from '../../../assets/img/Logo - Ace Schedules.jpg';
+
+import footerStyles from '../../Css/Owned/Painel.module.css';
 
 interface FooterProps {
     canAnimate: boolean
 }
 
-export const Footer: React.FC<FooterProps> = ({ 
+export const Footer: React.FC<FooterProps> = ({
     canAnimate
 }) => {
     return (
@@ -17,9 +20,9 @@ export const Footer: React.FC<FooterProps> = ({
                 <div className={`lg:!w-[100%] ${footerStyles.contatosEtpc}`}>
                     <div className={`lg:!w-[30%] ${footerStyles.primeiraColuna}`}>
                         <div className={footerStyles.logo}>
-                            <img 
+                            <img
                                 src={logoFooterWhite}
-                                className={`lg:!w-[8vw] ${footerStyles.contatosLogo}`} 
+                                className={`lg:!w-[8vw] ${footerStyles.contatosLogo}`}
                                 title="etpcWhiteLogo"
                             />
                         </div>
@@ -28,11 +31,11 @@ export const Footer: React.FC<FooterProps> = ({
                             <h4 className="lg:!text-base">RECEBA INFORMAÇÕES DA ESCOLA</h4>
 
                             <div className={footerStyles.inputContato}>
-                                <input 
-                                    type="text" 
-                                    placeholder="Email" 
-                                    id="email" 
-                                    autoComplete="off" 
+                                <input
+                                    type="text"
+                                    placeholder="Email"
+                                    id="email"
+                                    autoComplete="off"
                                     className="lg:!w-[15vw]"
                                 />
                                 <h3 className="lg:!text-base">OK</h3>
@@ -73,19 +76,19 @@ export const Footer: React.FC<FooterProps> = ({
                     </div>
 
                     <div className={footerStyles.terceiraColunaSocial}>
-                        <a href="https://www.instagram.com/ETPCVR/">                                    
+                        <a href="https://www.instagram.com/ETPCVR/">
                             <i>
-                                <FaInstagram/>
+                                <FaInstagram />
                             </i>
                         </a>
-                        <a href="https://www.facebook.com/ETPCVR/">                                    
+                        <a href="https://www.facebook.com/ETPCVR/">
                             <i>
-                                <FaSquareFacebook/>
+                                <FaSquareFacebook />
                             </i>
                         </a>
-                        <a href="https://www.linkedin.com/school/escola-tecnica-pandia-calogeras/">                                   
+                        <a href="https://www.linkedin.com/school/escola-tecnica-pandia-calogeras/">
                             <i>
-                                <FaLinkedin/>
+                                <FaLinkedin />
                             </i>
                         </a>
                     </div>
@@ -101,10 +104,10 @@ export const Footer: React.FC<FooterProps> = ({
                     </div>
 
                     <div className={footerStyles.logoAce}>
-                        <img 
+                        <img
                             src={logoAce}
-                            className="rounded-full lg:!w-[4vw]" 
-                            title="aceschedulesLogo" 
+                            className="rounded-full lg:!w-[4vw]"
+                            title="aceschedulesLogo"
                         />
                     </div>
 

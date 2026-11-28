@@ -1,26 +1,28 @@
 import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
-import navbarStyles from '../../Css/Owned/Painel.module.css';
+
 import logoCsn from '../../../assets/img/logo-fundacao-csn.png.png';
 import logoBlueEtpc from '../../../assets/img/logo.png';
 
+import navbarStyles from '../../Css/Owned/Painel.module.css';
+
 interface NavSidebarProps {
     showSidebar: () => void,
-    isSidebarVisible?: boolean, 
+    isSidebarVisible?: boolean,
     canAnimate: boolean
 }
 
-export const Navbar: React.FC<NavSidebarProps> = ({ 
+export const Navbar: React.FC<NavSidebarProps> = ({
     showSidebar,
     isSidebarVisible,
     canAnimate
-}) => {    
+}) => {
     return (
         <header>
             <div className={`${navbarStyles.navbar} ${canAnimate ? "animate-[1s_lineDown_ease-in]" : ""}`}>
                 <a href="https://fundacaocsn.org.br/">
-                    <img 
+                    <img
                         src={logoCsn}
-                        className={`lg:!w-[12vw] ${navbarStyles.logo}`} 
+                        className={`lg:!w-[12vw] ${navbarStyles.logo}`}
                         title="csnLogo"
                     />
                 </a>
@@ -28,8 +30,8 @@ export const Navbar: React.FC<NavSidebarProps> = ({
 
             <div className={`flex align-middle ${navbarStyles.subBar} ${canAnimate ? "animate-[1s_lineDown_ease-in]" : ""}`}>
 
-                <div 
-                    className={`lg:!ml-8 transition-all delay-150 ${navbarStyles.container1} ${isSidebarVisible ? 'opacity-0 invisible' : 'opacity-100 visible'} ${canAnimate ? "animate-[12s_lineDown_ease-in]" : ""}`} 
+                <div
+                    className={`lg:!ml-8 transition-all delay-150 ${navbarStyles.container1} ${isSidebarVisible ? 'opacity-0 invisible' : 'opacity-100 visible'} ${canAnimate ? "animate-[12s_lineDown_ease-in]" : ""}`}
                     onClick={showSidebar}
                 >
                     <div className={`lg:!w-[2.5vw] lg:!min-h-[0.6dvh] ${navbarStyles.bar1}`}></div>
@@ -38,9 +40,9 @@ export const Navbar: React.FC<NavSidebarProps> = ({
                 </div>
 
                 <a href="https://etpc.com.br/" className="absolute">
-                    <img 
+                    <img
                         src={logoBlueEtpc}
-                        className={`lg:!w-[7vw] ${navbarStyles.logo2}`} 
+                        className={`lg:!w-[7vw] ${navbarStyles.logo2}`}
                         title="etpcBlueLogo"
                     />
                 </a>
@@ -52,21 +54,21 @@ export const Navbar: React.FC<NavSidebarProps> = ({
                         <li>
                             <a href="https://instagram.com/aceschedules?igshid=MzRlODBiNWFlZA==">
                                 <i className={`fa-brands fa-instagram lg:!w-[25%]`}>
-                                    <FaInstagram/>
+                                    <FaInstagram />
                                 </i>
                             </a>
                         </li>
                         <li>
                             <a href="https://br.linkedin.com/school/escola-tecnica-pandia-calogeras/">
                                 <i className={`fa-brands fa-linkedin lg:!w-[25%]`}>
-                                    <FaLinkedin/>
+                                    <FaLinkedin />
                                 </i>
                             </a>
                         </li>
                         <li>
                             <a href="https://github.com/Sacul-Lucas/AceSchedule">
                                 <i className={`fa-brands fa-github lg:!w-[25%]`}>
-                                    <FaGithub/>
+                                    <FaGithub />
                                 </i>
                             </a>
                         </li>

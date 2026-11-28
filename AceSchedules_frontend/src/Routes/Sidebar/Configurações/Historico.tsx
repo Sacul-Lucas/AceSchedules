@@ -1,11 +1,13 @@
+import { useEffect, useState } from "react";
+
 import { Historyinput, LoadHistoryAction } from "../../../Core/Actions/CarregarHistorico";
-import { formatDateForMySQL } from "../../../Core/Components/Utils/functions/DateUtils";
 import { startOfMonth, endOfMonth, isWithinInterval, addHours } from 'date-fns';
 import { PanelLayout } from "../../../Core/Components/Layout/PanelLayout";
+import { formatDateForMySQL } from "../../../Core/Lib/Utils/DateUtils";
 import { API_BASE_URL } from "../../../Config";
-import { useEffect, useState } from "react";
-import DatePicker from "react-datepicker";
 import { ptBR } from 'date-fns/locale';
+
+import DatePicker from "react-datepicker";
 
 import appCalendarIcon from "../../../assets/icons/calendar-alt-solid.svg";
 
@@ -21,7 +23,7 @@ export const Historico = () => {
     const [FilterDataFimAprovada, setFilterDataFimAprovada] = useState<Date | null>();
     const [totalreservasPendentes, setTotalreservasPendentes] = useState(0);
     const [totalreservasAprovadas, setTotalreservasAprovadas] = useState(0);
-    
+
 
     const [startDate, setStartDate] = useState<Date | null>();
     const [endDate, setEndDate] = useState<Date | null>();
@@ -53,7 +55,7 @@ export const Historico = () => {
             setFilterDataFim(date)
         }
     };
-    
+
     const handleStartDateChangeAprov = (date: Date | null) => {
         if (date) {
             setStartDateAprov(date);
@@ -71,15 +73,15 @@ export const Historico = () => {
 
     const loadSalas = async () => {
         try {
-        const response = await fetch(`${API_BASE_URL}/adminPaths/Salas`, {credentials: 'include'});
-        if (response.ok) {
-            const data = await response.json();
-            setSalas(data.salas || []);
-        } else {
-            console.error("Erro ao carregar salas:", response.statusText);
-        }
+            const response = await fetch(`${API_BASE_URL}/adminPaths/Salas`, { credentials: 'include' });
+            if (response.ok) {
+                const data = await response.json();
+                setSalas(data.salas || []);
+            } else {
+                console.error("Erro ao carregar salas:", response.statusText);
+            }
         } catch (error) {
-        console.error("Erro ao carregar salas:", error);
+            console.error("Erro ao carregar salas:", error);
         }
     };
 
@@ -152,12 +154,12 @@ export const Historico = () => {
             </tr>
         ));
     };
-    
+
     useEffect(() => {
-      loadReservasPendentes();
-      loadReservasAprovadas();
-      loadSalas();  
-    }, [filterSalaAlocada, FilterDataInicio, FilterDataFim , filterSalaAlocadaAprovada, FilterDataInicioAprovada, FilterDataFimAprovada ]);
+        loadReservasPendentes();
+        loadReservasAprovadas();
+        loadSalas();
+    }, [filterSalaAlocada, FilterDataInicio, FilterDataFim, filterSalaAlocadaAprovada, FilterDataInicioAprovada, FilterDataFimAprovada]);
 
     return (
         <PanelLayout layoutTitle="Ace Schedules - Histórico" layoutIcon={appCalendarIcon}>

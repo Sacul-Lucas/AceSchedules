@@ -58,6 +58,8 @@
 .inputbox {
     position: relative;
     display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 
     margin: 0.2rem 0;
 

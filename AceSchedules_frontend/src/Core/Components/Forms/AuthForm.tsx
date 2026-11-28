@@ -1,8 +1,12 @@
-import { Link } from "react-router-dom";
+import { ChangeEvent, ChangeEventHandler, FormEventHandler, useState } from "react";
+
+import { AuthFormErrors } from "../../Lib/Types/FormErrors";
 import { IMaskInput } from "react-imask";
-import { ChangeEventHandler, FormEventHandler, SetStateAction, useState } from "react";
-import authStyles from "../../Css/Owned/Auth.module.css";
+import { Link } from "react-router-dom";
+
 import 'primeicons/primeicons.css';
+
+import authStyles from "../../Css/Owned/Auth.module.css";
 
 interface AuthFormProps {
     formId: string;
@@ -12,9 +16,10 @@ interface AuthFormProps {
     userAction?: ChangeEventHandler<HTMLInputElement> | undefined;
     telAction?: FormEventHandler<HTMLInputElement> | undefined | any;
     cnpjAction?: ChangeEventHandler<HTMLInputElement> | undefined;
-    emailAction: (e: { target: { value: SetStateAction<string>; }; }) => void;
-    senhaAction: (e: { target: { value: SetStateAction<string>; }; }) => void;
+    emailAction: (e: ChangeEvent<HTMLInputElement>) => void;
+    senhaAction: (e: ChangeEvent<HTMLInputElement>) => void;
     typeAction: FormEventHandler<HTMLLabelElement> | undefined | any;
+    authFormErrors?: AuthFormErrors
 }
 
 export const AuthForm: React.FC<AuthFormProps> = ({
@@ -27,7 +32,8 @@ export const AuthForm: React.FC<AuthFormProps> = ({
     cnpjAction,
     emailAction,
     senhaAction,
-    typeAction
+    typeAction,
+    authFormErrors
 }) => {
     const [showPassword, setShowPassword] = useState(false);
 
@@ -57,6 +63,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                                                 onChange={userAction}
                                                 required
                                             />
+                                            {authFormErrors?.usuario && <p className="text-red-500">{authFormErrors.usuario[0]}</p>}
                                         </div>
                                     </div>
                                 </div>
@@ -76,6 +83,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                                                 onChange={telAction}
                                                 required
                                             />
+                                            {authFormErrors?.tel && <p className="text-red-500">{authFormErrors.tel[0]}</p>}
                                         </div>
                                     </div>
                                 </div>
@@ -95,6 +103,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                                                 onChange={cnpjAction}
                                                 required
                                             />
+                                            {authFormErrors?.cnpj && <p className="text-red-500">{authFormErrors.cnpj[0]}</p>}
                                         </div>
                                     </div>
                                 </div>
@@ -116,6 +125,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                                         onChange={emailAction}
                                         required
                                     />
+                                    {formId === 'Cadastro' && authFormErrors?.email && <p className="text-red-500">{authFormErrors.email[0]}</p>}
                                 </div>
                             </div>
                         </div>
@@ -140,6 +150,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                                     >
                                         <i className={`pi ${showPassword ? 'pi-eye-slash' : 'pi-eye'}`}></i>
                                     </button>
+                                    {authFormErrors?.senha && <p className="text-red-500">{authFormErrors.senha[0]}</p>}
                                 </div>
                             </div>
                         </div>
@@ -172,6 +183,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
                                     <option value="Administrador">Administrador</option>
                                 </select>
                             </label>
+                            {authFormErrors?.usertype && <p className="text-red-500">{authFormErrors.usertype[0]}</p>}
                         </div>
 
                         <div className="flex items-center justify-center w-full h-auto mt-3 mb-4 align-middle">
