@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import { handleAlert, ResponsePopup } from "../../Core/Components/Pop-ups/ResponsePopup";
 // import { PanelSidebar } from "../../Core/Components/Sidebar/PanelSidebar";
+import { registerFormSchema } from "../../Core/Lib/Utils/AuthFormSchema";
 import { AdminPopups } from "../../Core/Components/Pop-ups/AdminPopups";
 import { AdminLayout } from "../../Core/Components/Layout/AdminLayout";
 // import { DefineApp } from "../../Core/Components/Utils/DefineApp";
@@ -27,6 +28,8 @@ export const Usuarios: React.FC = () => {
 
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
+
+    const [formErrors, setFormErrors] = useState({});
 
     const handleClose = () => setShow(false);
 
@@ -97,6 +100,16 @@ export const Usuarios: React.FC = () => {
     };
 
     const actionSave = async (formData: any) => {
+        const formResult = registerFormSchema.safeParse(formData);
+
+        if (!formResult.success) {
+            const fieldErrors = formResult.error.flatten().fieldErrors;
+            setFormErrors(fieldErrors);
+            return;
+        }
+
+        setFormErrors({});
+
         try {
             const endpoint = editMode === true ? `${API_BASE_URL}/adminPaths/Usuarios/Editar` : `${API_BASE_URL}/adminPaths/Usuarios/Criar`;
             const response = await fetch(endpoint, {
@@ -166,6 +179,7 @@ export const Usuarios: React.FC = () => {
                 show={show}
                 handleClose={handleClose}
                 selectedUser={selectedUser}
+                authFormErrors={formErrors}
                 onSave={actionSave}
             />
             <div className="relative flex flex-col flex-auto items-center">

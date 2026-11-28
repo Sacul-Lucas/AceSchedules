@@ -3,6 +3,7 @@ import { Dispatch, SetStateAction, useState } from "react";
 import { formatDateForMySQL, parseDateString } from "../../Lib/Utils/DateUtils";
 import { FormsUsuarios, Usuario } from "../Forms/FormsUsuarios";
 import { FormsReserva, Reserva } from '../Forms/FormsReserva';
+import { AuthFormErrors } from "../../Lib/Types/FormErrors";
 import { FormsSalas, Sala } from '../Forms/FormsSala';
 
 import Button from 'react-bootstrap/Button';
@@ -21,6 +22,7 @@ interface AdminPopupsProps {
     onSave: (formData: any) => void;
     idSalaAlocada?: number;
     setIdSalaAlocada?: Dispatch<SetStateAction<number>>;
+    authFormErrors?: AuthFormErrors
 }
 
 export const AdminPopups: React.FC<AdminPopupsProps> = ({
@@ -34,6 +36,7 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
     selectedReserva,
     selectedSala,
     idSalaAlocada,
+    authFormErrors,
     onSave,
 }) => {
     const [statusChecked, setStatusChecked] = useState<string>('0'); // Inicializando o estado
@@ -205,6 +208,7 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
                             idUserType={'EditUserType'}
                             edit={true}
                             selectedUser={selectedUser!}
+                            authFormErrors={authFormErrors}
                         />
                     );
                 } else if (idModal === "Viewmodal") {
@@ -235,6 +239,7 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
                             idUserType={'AddUserType'}
                             edit={false}
                             selectedUser={null}
+                            authFormErrors={authFormErrors}
                         />
                     );
                 }
