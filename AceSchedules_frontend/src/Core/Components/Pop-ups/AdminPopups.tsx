@@ -249,30 +249,31 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
     };
 
     return (
-        <div>
-            <Modal
-                show={show}
-                onHide={handleClose}
-                backdrop="static"
-                keyboard={false}
-            >
-                <Modal.Header closeButton>
-                    <Modal.Title>{formLabel}</Modal.Title>
-                </Modal.Header>
+        <Modal
+            show={show}
+            onHide={handleClose}
+            backdrop="static"
+            keyboard={false}
+            scrollable
+            backdropClassName="z-[1175]"
+            dialogClassName="z-[1175]"
+        >
+            <Modal.Header closeButton>
+                <Modal.Title>{formLabel}</Modal.Title>
+            </Modal.Header>
 
-                <Modal.Body>
-                    {renderForm()}
-                </Modal.Body>
+            <Modal.Body>
+                {renderForm()}
+            </Modal.Body>
 
-                <Modal.Footer>
-                    <Button variant="secondary" onClick={handleClose}>Fechar</Button>
-                    {idModal !== "Viewmodal" && (
-                        <Button variant="primary" onClick={handleSave} disabled={isSaving}>
-                            {isSaving ? 'Salvando...' : 'Salvar'}
-                        </Button>
-                    )}
-                </Modal.Footer>
-            </Modal>
-        </div>
+            <Modal.Footer>
+                <Button variant="secondary" onClick={handleClose}>Fechar</Button>
+                {idModal !== "Viewmodal" && (
+                    <Button variant="primary" onClick={handleSave} disabled={isSaving}>
+                        {isSaving ? 'Salvando...' : 'Salvar'}
+                    </Button>
+                )}
+            </Modal.Footer>
+        </Modal>
     );
 };

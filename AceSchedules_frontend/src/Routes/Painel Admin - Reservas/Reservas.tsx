@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-import { handleAlert, ResponsePopup } from "../../Core/Components/Pop-ups/ResponsePopup";
 import { startOfMonth, endOfMonth, isWithinInterval, addHours } from 'date-fns';
 import { AdminPopups } from "../../Core/Components/Pop-ups/AdminPopups";
 import { AdminLayout } from "../../Core/Components/Layout/AdminLayout";
 import { formatDateForMySQL } from "../../Core/Lib/Utils/DateUtils";
 import { API_BASE_URL } from "../../Config";
+import { Toast } from "primereact/toast";
 import { ptBR } from 'date-fns/locale';
 
 import adminReservasStyles from '../../Core/Css/Owned/AdminRoom.module.css';
@@ -55,8 +55,12 @@ export const Reservas: React.FC = () => {
   const [endDateConc, setEndDateConc] = useState<Date | null>();
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
 
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  const toast = useRef<Toast>(null);
+
+  const toastOptions = {
+    life: 2000,
+    closable: false,
+  };
 
   const isDateWithinMonth = (date: Date) => {
     const monthStart = startOfMonth(currentMonth);
@@ -364,23 +368,31 @@ export const Reservas: React.FC = () => {
       const result = await response.json();
 
       if (result.success) {
-        setSuccess(result.message);
-        setError('');
+        toast.current?.show({
+          severity: 'success',
+          summary: 'Pronto!',
+          detail: result.message,
+          ...toastOptions
+        });
         loadReservasPendentes();
         loadReservasAprovadas();
       } else {
-        setError(result.message);
-        setSuccess('');
+        toast.current?.show({
+          severity: 'error',
+          summary: 'Erro',
+          detail: result.message,
+          ...toastOptions
+        });
       }
     } catch (error) {
       console.error("Erro ao deletar sala:", error);
-      setError('Não foi possível fazer deletar a sala no momento. Tente novamente mais tarde.');
-      setSuccess('');
+      toast.current?.show({
+        severity: 'error',
+        summary: 'Erro',
+        detail: 'Não foi possível deletar a reserva no momento. Tente novamente mais tarde.',
+        ...toastOptions
+      });
     }
-
-    setTimeout(() => {
-      handleAlert();
-    }, 50)
   };
 
 
@@ -701,11 +713,8 @@ export const Reservas: React.FC = () => {
           </div>
         )}
       </div>
-      <ResponsePopup
-        type={error ? 'error' : 'success'}
-        title={error ? 'Erro' : 'Pronto!'}
-        description={error || success}
-      />
+
+      <Toast ref={toast} position='bottom-right' />
     </AdminLayout>
   );
 };

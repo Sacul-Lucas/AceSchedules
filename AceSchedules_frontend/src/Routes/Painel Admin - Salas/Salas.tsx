@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-import { handleAlert, ResponsePopup } from "../../Core/Components/Pop-ups/ResponsePopup";
 import { AdminPopups } from '../../Core/Components/Pop-ups/AdminPopups';
 import { AdminLayout } from "../../Core/Components/Layout/AdminLayout";
 import { API_BASE_URL } from "../../Config";
+import { Toast } from "primereact/toast";
 
 import adminSalasStyles from '../../Core/Css/Owned/AdminRoom.module.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -21,9 +21,12 @@ export const Salas: React.FC = () => {
     const [viewMode, setViewMode] = useState(false);
     const [editMode, setEditMode] = useState(false);
 
+    const toast = useRef<Toast>(null);
 
-    const [error, setError] = useState('');
-    const [success, setSuccess] = useState('');
+    const toastOptions = {
+        life: 2000,
+        closable: false,
+    };
 
     const handleClose = () => setShow(false);
 
@@ -170,22 +173,30 @@ export const Salas: React.FC = () => {
             const result = await response.json();
 
             if (result.success) {
-                setSuccess(result.message);
-                setError('');
+                toast.current?.show({
+                    severity: 'success',
+                    summary: 'Pronto!',
+                    detail: result.message,
+                    ...toastOptions
+                });
                 loadSalas();
             } else {
-                setError(result.message);
-                setSuccess('');
+                toast.current?.show({
+                    severity: 'error',
+                    summary: 'Erro',
+                    detail: result.message,
+                    ...toastOptions
+                });
             }
         } catch (error) {
             console.error("Erro ao deletar sala:", error);
-            setError('Não foi possível fazer deletar a sala no momento. Tente novamente mais tarde.');
-            setSuccess('');
+            toast.current?.show({
+                severity: 'error',
+                summary: 'Erro',
+                detail: 'Não foi possível deletar a sala no momento. Tente novamente mais tarde.',
+                ...toastOptions
+            });
         }
-
-        setTimeout(() => {
-            handleAlert();
-        }, 50)
     };
 
     useEffect(() => {
@@ -272,11 +283,7 @@ export const Salas: React.FC = () => {
                 </div>
             </div>
 
-            <ResponsePopup
-                type={error ? 'error' : 'success'}
-                title={error ? 'Erro' : 'Pronto!'}
-                description={error || success}
-            />
+            <Toast ref={toast} position='bottom-right' />
         </AdminLayout>
     );
 };

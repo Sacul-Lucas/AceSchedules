@@ -75,7 +75,7 @@ export const CardReservationModal: React.FC<CardReservationModalProps> = ({
 
         const toastOptions = {
             life: 3000,
-            closable: false,
+            closable: true,
         };
 
         switch (reservationRes.status) {

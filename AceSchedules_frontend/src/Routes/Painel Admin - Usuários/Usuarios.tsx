@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-import { handleAlert, ResponsePopup } from "../../Core/Components/Pop-ups/ResponsePopup";
 // import { PanelSidebar } from "../../Core/Components/Sidebar/PanelSidebar";
 import { registerFormSchema } from "../../Core/Lib/Utils/AuthFormSchema";
 import { AdminPopups } from "../../Core/Components/Pop-ups/AdminPopups";
 import { AdminLayout } from "../../Core/Components/Layout/AdminLayout";
 // import { DefineApp } from "../../Core/Components/Utils/DefineApp";
 import { API_BASE_URL } from "../../Config";
+import { Toast } from "primereact/toast";
 
 import adminUserStyles from '../../Core/Css/Owned/AdminRoom.module.css';
 // import appAdminIcon from "../../assets/icons/admin-alt-solid.svg";
@@ -26,8 +26,12 @@ export const Usuarios: React.FC = () => {
     const [viewMode, setViewMode] = useState(false);
     const [editMode, setEditMode] = useState(false);
 
-    const [error, setError] = useState('');
-    const [success, setSuccess] = useState('');
+    const toast = useRef<Toast>(null);
+
+    const toastOptions = {
+        life: 2000,
+        closable: false,
+    };
 
     const [formErrors, setFormErrors] = useState({});
 
@@ -149,22 +153,30 @@ export const Usuarios: React.FC = () => {
             const result = await response.json();
 
             if (result.success) {
-                setSuccess(result.message);
-                setError('');
+                toast.current?.show({
+                    severity: 'success',
+                    summary: 'Pronto!',
+                    detail: result.message,
+                    ...toastOptions
+                });
                 loadUsuarios();
             } else {
-                setError(result.message);
-                setSuccess('');
+                toast.current?.show({
+                    severity: 'error',
+                    summary: 'Erro',
+                    detail: result.message,
+                    ...toastOptions
+                });
             }
         } catch (error) {
             console.error("Erro ao deletar usuário:", error);
-            setError('Não foi possível fazer deletar o usuário no momento. Tente novamente mais tarde.');
-            setSuccess('');
+            toast.current?.show({
+                severity: 'error',
+                summary: 'Erro',
+                detail: 'Não foi possível deletar o usuário no momento. Tente novamente mais tarde.',
+                ...toastOptions
+            });
         }
-
-        setTimeout(() => {
-            handleAlert();
-        }, 50)
     };
 
     useEffect(() => {
@@ -265,11 +277,7 @@ export const Usuarios: React.FC = () => {
                 </div>
             </div>
 
-            <ResponsePopup
-                type={error ? 'error' : 'success'}
-                title={error ? 'Erro' : 'Pronto!'}
-                description={error || success}
-            />
+            <Toast ref={toast} position='bottom-right' />
         </AdminLayout>
     );
 };

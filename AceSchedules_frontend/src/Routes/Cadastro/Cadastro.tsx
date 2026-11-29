@@ -1,18 +1,19 @@
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useRef, useState } from 'react';
 
-import { handleAlert, ResponsePopup } from '../../Core/Components/Pop-ups/ResponsePopup.tsx';
 import { RegisterUserAction } from '../../Core/Actions/RegisterUserAction.ts';
 import { registerFormSchema } from '../../Core/Lib/Utils/AuthFormSchema.ts';
 import { DefineApp } from '../../Core/Components/Utils/DefineApp.tsx';
 import { AuthForm } from '../../Core/Components/Forms/AuthForm.tsx';
+import { useNavigate } from 'react-router-dom';
+import { Toast } from 'primereact/toast';
 
 import authStyles from "../../Core/Css/Owned/Auth.module.css";
 import etpcLogo from '../../assets/img/Logo_etpc.png';
 import appIcon from '../../assets/icons/user-circle-solid.svg';
 
 export const Cadastro = () => {
-    const [error, setError] = useState('');
-    const [success, setSuccess] = useState('');
+    const toast = useRef<Toast>(null);
+    const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
         usuario: "",
@@ -36,6 +37,11 @@ export const Cadastro = () => {
             return;
         }
 
+        const toastOptions = {
+            life: 2000,
+            closable: false,
+        };
+
         setFormErrors({});
 
         const regRes = await RegisterUserAction.execute(formData)
@@ -44,29 +50,44 @@ export const Cadastro = () => {
 
         switch (regRes.status) {
             case 'SUCCESS':
-                setSuccess(message);
-                setError('');
+                toast.current?.show({
+                    severity: 'success',
+                    summary: 'Pronto!',
+                    detail: message,
+                    ...toastOptions
+                });
+                setTimeout(() => {
+                    navigate('/Login');
+                }, 2000)
                 break;
 
             case 'EMAIL_ALREADY_EXISTS':
-                setError(message);
-                setSuccess('');
+                toast.current?.show({
+                    severity: 'warn',
+                    summary: 'Email existente',
+                    detail: message,
+                    ...toastOptions
+                });
                 break;
 
             case 'UNKNOWN':
-                setError(message);
-                setSuccess('');
+                toast.current?.show({
+                    severity: 'error',
+                    summary: 'Desconhecido',
+                    detail: message,
+                    ...toastOptions
+                });
                 break;
 
             default:
-                setError('Não foi possível fazer login no momento. Tente novamente mais tarde.');
-                setSuccess('');
+                toast.current?.show({
+                    severity: 'error',
+                    summary: 'Não foi possível fazer o cadastro de usuário no momento. Tente novamente mais tarde.',
+                    detail: message,
+                    ...toastOptions
+                });
                 break;
         }
-
-        setTimeout(() => {
-            handleAlert();
-        }, 50);
     };
 
     return (
@@ -119,12 +140,7 @@ export const Cadastro = () => {
                 authFormErrors={formErrors}
             />
 
-            <ResponsePopup
-                type={error ? 'error' : 'success'}
-                redirectLink={error ? '/' : '/Login'}
-                title={error ? 'Erro' : 'Pronto!'}
-                description={error || success}
-            />
+            <Toast ref={toast} position='bottom-right' />
         </DefineApp>
     );
 };
