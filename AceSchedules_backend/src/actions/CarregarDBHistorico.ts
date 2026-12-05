@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Request, Response } from 'express';
 import { pool } from '../server';
 
@@ -36,11 +37,11 @@ export const CarregarDBHistorico = (req: Request, res: Response) => {
       params.push(sala);
     }
     if (dataIN) {
-      sql += ' AND r.dataAgendamentoInicial >= ?'; 
+      sql += ' AND r.dataAgendamentoInicial >= ?';
       params.push(dataIN);
     }
     if (dataFN) {
-      sql += ' AND r.dataAgendamentoFinal <= ?'; 
+      sql += ' AND r.dataAgendamentoFinal <= ?';
       params.push(dataFN);
     }
 
@@ -57,11 +58,11 @@ export const CarregarDBHistorico = (req: Request, res: Response) => {
       totalParams.push(sala);
     }
     if (dataIN) {
-      sqlTotal += ' AND r.dataAgendamentoInicial >= ?'; 
+      sqlTotal += ' AND r.dataAgendamentoInicial >= ?';
       totalParams.push(dataIN);
     }
     if (dataFN) {
-      sqlTotal += ' AND r.dataAgendamentoFinal <= ?'; 
+      sqlTotal += ' AND r.dataAgendamentoFinal <= ?';
       totalParams.push(dataFN);
     }
 

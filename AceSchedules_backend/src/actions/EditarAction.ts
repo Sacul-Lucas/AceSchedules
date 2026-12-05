@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -61,7 +62,7 @@ export const EditarAction = async (req: Request, res: Response) => {
     }
 
     const { id, statusOnly, newStatus } = req.body;
-    const currPath = req.originalUrl; 
+    const currPath = req.originalUrl;
     let reqRoute = '';
     let msgId = '';
     let updateFields = '';
@@ -77,7 +78,7 @@ export const EditarAction = async (req: Request, res: Response) => {
             if (currPath.includes('/Salas')) {
                 reqRoute = 'salas';
                 msgId = 'Sala';
-                updateFields = 'nome = ?, descricao = ?, status = ?, backImg = ?, caracteristicas = ?';             
+                updateFields = 'nome = ?, descricao = ?, status = ?, backImg = ?, caracteristicas = ?';
 
                 const { nome, descricao, status = '0', caracteristicas } = req.body;
                 const backImg = (req as any).file ? (req as any).file.filename : null;
@@ -94,7 +95,7 @@ export const EditarAction = async (req: Request, res: Response) => {
                 try {
                     caracteristicasJson = JSON.stringify(caracteristicas);
                 } catch (error) {
-                    return res.status(400).json({ success: false, message: 'Formato das características inválido.' });
+                    return res.status(400).json({ success: false, message: 'Formato das características inválido.', error });
                 }
 
                 dados = [nome, descricao, status, backImg, caracteristicasJson, id];
@@ -136,7 +137,7 @@ export const EditarAction = async (req: Request, res: Response) => {
                     return res.json({ success: false, message: 'Horário já ocupado' });
                 }
 
-            } else if (currPath.includes('/Usuarios')) { 
+            } else if (currPath.includes('/Usuarios')) {
                 // Lógica para editar usuários
                 reqRoute = 'cadastro';
                 msgId = 'Usuário';
@@ -148,7 +149,7 @@ export const EditarAction = async (req: Request, res: Response) => {
                 if (usuario.length > 30) {
                     return res.json({ success: false, message: 'O nome de usuário não pode ter mais de 30 caracteres' });
                 }
-            
+
                 if (email.length > 50) {
                     return res.json({ success: false, message: 'O email não pode ter mais que 50 caracteres' });
                 }

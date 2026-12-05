@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { PoolConnection } from 'mysql2';
 
 // Função que atualiza o status das reservas automaticamente

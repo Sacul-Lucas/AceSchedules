@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Request, Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -63,7 +64,7 @@ export const DeletarAction = (req: Request, res: Response) => {
         msgId = 'Reserva';
         deleteFromDatabase(reqRoute, id, msgId, res); // Sem unlink para imagens
     } else if (currPath.includes('/Usuarios')) {
-        reqRoute = 'cadastro'; 
+        reqRoute = 'cadastro';
         msgId = 'Usuário';
         deleteFromDatabase(reqRoute, id, msgId, res); // Sem unlink para imagens
     } else {

@@ -9,7 +9,7 @@ export const PasswordRecovery = (req, res) => {
 
   // Consulta SQL direta para verificar se o e-mail ou telefone existe no banco de dados
   let query = '';
-  let value = emailOrPhone;
+  const value = emailOrPhone;
 
   console.log(method)
 
