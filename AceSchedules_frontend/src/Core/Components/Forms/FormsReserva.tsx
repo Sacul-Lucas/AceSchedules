@@ -8,6 +8,8 @@ import { ptBR } from 'date-fns/locale';
 
 import DatePicker from "react-datepicker";
 
+import reservasStyles from "../../Css/Owned/Reservas.module.css"
+
 import "react-datepicker/dist/react-datepicker.css";
 
 
@@ -57,6 +59,10 @@ export const FormsReserva: React.FC<FormsReservaProps> = ({
   const [endDate, setEndDate] = useState<Date | null>(parseStringToDate(selectedReserva?.hora));
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
 
+  const formatMonthWithCapital = (month: string) => {
+    return month.charAt(0).toUpperCase() + month.slice(1);
+  };
+
   const isDateWithinMonth = (date: Date) => {
     const monthStart = startOfMonth(currentMonth);
     const monthEnd = endOfMonth(currentMonth);
@@ -81,6 +87,14 @@ export const FormsReserva: React.FC<FormsReservaProps> = ({
   };
 
   const [salas, setSalas] = useState<Sala[]>([]);
+
+  useEffect(() => {
+    setStartDate(parseStringToDate(selectedReserva?.data));
+    setEndDate(parseStringToDate(selectedReserva?.hora));
+    setCurrentMonth(
+      parseStringToDate(selectedReserva?.data) || new Date()
+    );
+  }, [selectedReserva]);
 
   useEffect(() => {
     const fetchSalas = async () => {
@@ -170,9 +184,47 @@ export const FormsReserva: React.FC<FormsReservaProps> = ({
                 dateFormat="Pp"
                 locale={ptBR}
                 placeholderText="Data de início"
-                className="p-2 border rounded form-control"
+                className={reservasStyles["reservas-datepicker"]}
+                calendarClassName={reservasStyles["reservas-calendar"]}
+                popperClassName={reservasStyles["reservas-datepicker-popper"]}
+                portalId={`${idData}-datepicker-portal`}
+                popperPlacement="bottom-start"
                 filterDate={isDateWithinMonth}
                 onMonthChange={handleMonthChange}
+                renderCustomHeader={({
+                  date,
+                  decreaseMonth,
+                  increaseMonth,
+                }) => (
+                  <div className="d-flex align-items-center justify-content-between px-2">
+                    <button
+                      type="button"
+                      onClick={decreaseMonth}
+                      aria-label="Mês anterior"
+                      className="btn btn-sm btn-light"
+                    >
+                      ‹
+                    </button>
+
+                    <h2 className="react-datepicker__current-month mb-0">
+                      {formatMonthWithCapital(
+                        date.toLocaleString("pt-BR", {
+                          month: "long",
+                        })
+                      )}{" "}
+                      {date.getFullYear()}
+                    </h2>
+
+                    <button
+                      type="button"
+                      onClick={increaseMonth}
+                      aria-label="Próximo mês"
+                      className="btn btn-sm btn-light"
+                    >
+                      ›
+                    </button>
+                  </div>
+                )}
               />
             </div>
             <div className="flex flex-col mb-3">
@@ -188,12 +240,50 @@ export const FormsReserva: React.FC<FormsReservaProps> = ({
                 dateFormat="Pp"
                 locale={ptBR}
                 placeholderText="Data de fim"
-                className="p-2 border rounded form-control"
+                className={reservasStyles["reservas-datepicker"]}
+                calendarClassName={reservasStyles["reservas-calendar"]}
+                popperClassName={reservasStyles["reservas-datepicker-popper"]}
+                portalId={`${idHora}-datepicker-portal`}
+                popperPlacement="bottom-start"
                 filterDate={isDateWithinMonth}
                 onMonthChange={handleMonthChange}
                 minDate={startDate || undefined}
                 minTime={startDate ? addHours(startDate, 1) : undefined}
                 maxTime={startDate ? endOfMonth(startDate) : undefined}
+                renderCustomHeader={({
+                  date,
+                  decreaseMonth,
+                  increaseMonth,
+                }) => (
+                  <div className="d-flex align-items-center justify-content-between px-2">
+                    <button
+                      type="button"
+                      onClick={decreaseMonth}
+                      aria-label="Mês anterior"
+                      className="btn btn-sm btn-light"
+                    >
+                      ‹
+                    </button>
+
+                    <h2 className="react-datepicker__current-month mb-0">
+                      {formatMonthWithCapital(
+                        date.toLocaleString("pt-BR", {
+                          month: "long",
+                        })
+                      )}{" "}
+                      {date.getFullYear()}
+                    </h2>
+
+                    <button
+                      type="button"
+                      onClick={increaseMonth}
+                      aria-label="Próximo mês"
+                      className="btn btn-sm btn-light"
+                    >
+                      ›
+                    </button>
+                  </div>
+                )}
               />
             </div>
           </div>

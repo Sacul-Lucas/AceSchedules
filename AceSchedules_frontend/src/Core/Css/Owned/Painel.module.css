@@ -1109,6 +1109,7 @@ dialog {
 .sidebarLocked {
   position: sticky !important;
   height: 100vh !important;
+  z-index: 1100 !important;
 }
 
 /*Ajustes de tela para todos os dispositivos*/

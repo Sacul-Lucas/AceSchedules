@@ -320,6 +320,114 @@
     box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
 }
 
+/* =========================================
+   DATEPICKER - POSICIONAMENTO NO MODAL
+========================================= */
+
+.reservas-datepicker-popper {
+    z-index: 20000 !important;
+}
+
+/* Calendário */
+.reservas-datepicker-popper :global(.react-datepicker) {
+    display: flex;
+    max-width: calc(100vw - 24px);
+    font-family: inherit;
+    background: #fff;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 7px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+/* Cabeçalho */
+.reservas-datepicker-popper :global(.react-datepicker__header) {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding-top: 12px;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__current-month),
+.reservas-datepicker-popper :global(.react-datepicker-time__header) {
+    color: #212529;
+    font-weight: 600;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__day-name) {
+    color: #495057;
+    font-weight: 500;
+}
+
+/* Dias */
+.reservas-datepicker-popper :global(.react-datepicker__day) {
+    border-radius: 5px;
+    color: #212529;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__day:hover) {
+    background-color: #e7f1ff;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__day--selected),
+.reservas-datepicker-popper :global(.react-datepicker__day--keyboard-selected) {
+    color: #fff !important;
+    background-color: #0d6efd !important;
+}
+
+/* Coluna de horários */
+.reservas-datepicker-popper :global(.react-datepicker__time-container) {
+    width: 90px;
+    min-width: 90px;
+    border-left: 1px solid #dee2e6;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__time-box) {
+    width: 100% !important;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__time-list) {
+    width: 100%;
+    padding: 0;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__time-list-item) {
+    height: auto;
+    padding: 8px 10px;
+    color: #212529;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__time-list-item:hover) {
+    background-color: #e7f1ff !important;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__time-list-item--selected) {
+    color: #fff !important;
+    background-color: #0d6efd !important;
+}
+
+/* Navegação */
+.reservas-datepicker-popper :global(.react-datepicker__navigation) {
+    width: 32px;
+    height: 32px;
+    top: 5px;
+}
+
+/* Responsividade */
+@media (max-width: 576px) {
+    .reservas-datepicker-popper :global(.react-datepicker) {
+        max-width: calc(100vw - 20px);
+    }
+
+    .reservas-datepicker-popper :global(.react-datepicker__time-container) {
+        width: 78px;
+        min-width: 78px;
+    }
+
+    .reservas-datepicker-popper :global(.react-datepicker__day) {
+        margin: 3px;
+    }
+}
+
 .reservas-page .reservas-filter-field input,
 .reservas-page .reservas-filter-field select,
 .reservas-page .reservas-filter-field,
