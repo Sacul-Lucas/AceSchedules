@@ -1,0 +1,376 @@
+/*
+ * Responsividade da página de reservas.
+ * Escopo restrito a .reservas-page para não alterar outras telas.
+ */
+
+/* Evita que os filhos do layout administrativo forcem a largura da página. */
+.reservas-page,
+.reservas-page * {
+    box-sizing: border-box;
+}
+
+.reservas-page {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: clamp(12px, 1.8vw, 28px);
+    overflow-x: clip;
+}
+
+.reservas-page>.reservas-page-container {
+    display: block;
+    width: 100% !important;
+    max-width: 1440px !important;
+    min-width: 0 !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    padding: clamp(12px, 1.5vw, 24px) !important;
+}
+
+/* Neutraliza os gutters negativos do Bootstrap dentro desta página. */
+.reservas-page .row {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+.reservas-page .row>[class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+
+.reservas-page .reservas-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.reservas-page .reservas-card .card-header {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(12px, 1.5vw, 22px);
+}
+
+.reservas-page .reservas-card .card-header h4,
+.reservas-page {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    width: 100%;
+    margin: 0;
+    font-size: clamp(16px, 1.2vw, 21px);
+    line-height: 1.4;
+}
+
+.reservas-card-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    color: #212529;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.reservas-card-title span {
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 2px 9px;
+    color: #0d6efd;
+    background-color: #e7f1ff;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.reservas-page .reservas-filters {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+    width: 100% !important;
+    min-width: 0;
+    padding-top: 16px;
+}
+
+.reservas-page .reservas-filter-field {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.reservas-page .reservas-filter-field label {
+    display: block;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #212529;
+    font-size: 14px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.reservas-page .reservas-filter-field input,
+.reservas-page .reservas-filter-field select,
+.reservas-page .reservas-filter-field .reservas-control,
+.reservas-page .reservas-filter-field .react-datepicker-wrapper,
+.reservas-page .reservas-filter-field .react-datepicker__input-container,
+.reservas-page .reservas-filter-field .react-datepicker__input-container input {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.reservas-page .reservas-filter-field input,
+.reservas-page .reservas-filter-field select {
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #212529;
+    font-size: 14px;
+}
+
+.reservas-page .reservas-card .card-body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0 !important;
+    padding: clamp(10px, 1.3vw, 20px);
+}
+
+/*
+ * A tabela permanece com largura legível e rola dentro do próprio painel.
+ * Isso impede que cada coluna seja comprimida e que a página inteira ganhe
+ * uma barra horizontal.
+ */
+.reservas-page .reservas-table-wrapper {
+    display: block !important;
+    position: relative;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+}
+
+.reservas-page .reservas-table-wrapper table {
+    width: 100%;
+    min-width: 900px !important;
+    table-layout: auto;
+    margin: 0 !important;
+    border-collapse: collapse;
+    vertical-align: middle;
+}
+
+.reservas-page .reservas-table-wrapper th,
+.reservas-page .reservas-table-wrapper td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+.reservas-page .reservas-table-wrapper th {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.reservas-page .reservas-table-wrapper td {
+    font-size: 14px;
+}
+
+.reservas-page .reservas-table-wrapper th:first-child,
+.reservas-page .reservas-table-wrapper td:first-child {
+    min-width: 64px;
+}
+
+.reservas-page .reservas-table-wrapper th:last-child,
+.reservas-page .reservas-table-wrapper td:last-child {
+    min-width: 150px;
+}
+
+.reservas-page .reservas-table-wrapper td:last-child {
+    white-space: nowrap;
+}
+
+.reservas-page .reservas-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.reservas-page .reservas-row-actions .btn {
+    margin: 0 !important;
+}
+
+.reservas-page .reservas-add-button,
+.reservas-page .reservas-toggle-button {
+    max-width: 100%;
+    white-space: normal;
+}
+
+.reservas-page .reservas-toggle-button {
+    display: block;
+    margin: 24px auto 0;
+}
+
+.reservas-page .react-datepicker-popper {
+    z-index: 1000;
+    max-width: calc(100vw - 24px);
+}
+
+@media (max-width: 1100px) {
+    .reservas-page .reservas-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .reservas-page {
+        padding: 10px !important;
+        align-items: stretch !important;
+    }
+
+    .reservas-page>.reservas-page-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 12px !important;
+        padding: 0 !important;
+        border-radius: 8px;
+        box-shadow: none;
+    }
+
+    .reservas-page .row,
+    .reservas-page .row>[class*="col-"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+
+    .reservas-page .reservas-card {
+        border-radius: 8px;
+    }
+
+    .reservas-page .reservas-card .card-header,
+    .reservas-page .reservas-card .card-body {
+        padding: 12px !important;
+    }
+
+    .reservas-page .reservas-card .card-header h4,
+    .reservas-page .reservas-card-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 16px;
+    }
+
+    .reservas-page .reservas-filters {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px;
+        padding-top: 14px;
+    }
+
+    .reservas-page .reservas-filter-field {
+        width: 100% !important;
+    }
+
+    .reservas-page .reservas-filter-field label {
+        font-size: 13px;
+    }
+
+    .reservas-page .reservas-filter-field input,
+    .reservas-page .reservas-filter-field select,
+    .reservas-page .reservas-filter-field .react-datepicker-wrapper,
+    .reservas-page .reservas-filter-field .react-datepicker__input-container,
+    .reservas-page .reservas-filter-field .react-datepicker__input-container input {
+        width: 100% !important;
+        min-height: 42px !important;
+    }
+
+    .reservas-page .reservas-table-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+    }
+
+    .reservas-page .reservas-table-wrapper table {
+        width: 900px !important;
+        min-width: 900px !important;
+        table-layout: auto;
+    }
+
+    .reservas-page .reservas-table-wrapper th,
+    .reservas-page .reservas-table-wrapper td {
+        padding: 9px 10px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .reservas-page .reservas-table-wrapper th:nth-child(2),
+    .reservas-page .reservas-table-wrapper th:nth-child(3),
+    .reservas-page .reservas-table-wrapper td:nth-child(2),
+    .reservas-page .reservas-table-wrapper td:nth-child(3) {
+        min-width: 190px;
+    }
+
+    .reservas-page .reservas-add-button,
+    .reservas-page .reservas-toggle-button {
+        width: 100%;
+        float: none !important;
+        min-height: 42px;
+    }
+
+    .reservas-page .reservas-toggle-button {
+        margin-top: 18px;
+    }
+}
+
+@media (max-width: 360px) {
+    .reservas-page {
+        padding: 8px !important;
+    }
+
+    .reservas-page .reservas-card .card-header,
+    .reservas-page .reservas-card .card-body {
+        padding: 9px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reservas-page *,
+    .reservas-page *::before,
+    .reservas-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

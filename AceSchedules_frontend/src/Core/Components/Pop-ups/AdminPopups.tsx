@@ -257,6 +257,7 @@ export const AdminPopups: React.FC<AdminPopupsProps> = ({
             scrollable
             backdropClassName="z-[1175]"
             dialogClassName="z-[1175]"
+            className="z-[1175]"
         >
             <Modal.Header closeButton>
                 <Modal.Title>{formLabel}</Modal.Title>

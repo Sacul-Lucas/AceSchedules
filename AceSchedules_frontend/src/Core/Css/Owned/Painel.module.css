@@ -3,7 +3,7 @@
 /*Estilização do corpo do site*/
 
 .panelBody {
-  font-family: "Montserrat",Helvetica,Arial;
+  font-family: "Montserrat", Helvetica, Arial;
 }
 
 /*Navbar e sub-bar*/
@@ -115,7 +115,7 @@
   height: 55%;
   border-radius: 5px;
   transition: 0.5s;
-  background:#edb70f;
+  background: #edb70f;
   color: white;
   border: none;
   outline: none;
@@ -124,7 +124,7 @@
 }
 
 .barrmenulink:hover {
-  background:#ca9b01;
+  background: #ca9b01;
 }
 
 .barrmenulink:active {
@@ -135,18 +135,21 @@
 @keyframes showUp {
   0% {
     opacity: 0;
-    
+
   }
+
   20% {
     opacity: 0;
   }
+
   50% {
     opacity: 1;
-    
+
   }
+
   100% {
     opacity: 1;
-    
+
   }
 }
 
@@ -174,7 +177,7 @@
 }
 
 .barSocial i:hover {
-  color:#018291
+  color: #018291
 }
 
 /*Posicionamento dos botões dos cards*/
@@ -333,7 +336,7 @@ dialog {
   transition-duration: 500ms;
 }
 
-.cardsGrid {  
+.cardsGrid {
   height: auto;
   align-items: center;
   justify-content: center;
@@ -394,13 +397,14 @@ dialog {
 }
 
 .card button:hover {
-  background:#ca9b01;
+  background: #ca9b01;
 }
 
 .card:hover {
   transform: translateY(-10px);
   opacity: 1;
 }
+
 .card:hover .cardDescription {
   opacity: 1;
 }
@@ -495,7 +499,7 @@ dialog {
   width: 15vw;
   height: 8vh;
   background: transparent;
-  border: 1px solid rgba(255,255,255,0.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 20px;
   backdrop-filter: blur(15px);
   display: flex;
@@ -504,7 +508,7 @@ dialog {
   font-size: 1vw;
   background: #00b6ca;
   color: white;
-  font-family: 'poppins',sans-serif;
+  font-family: 'poppins', sans-serif;
 
   animation-delay: 0s;
 
@@ -518,123 +522,143 @@ dialog {
 }
 
 @-webkit-keyframes slidein {
-0% {
-  opacity: 0;
-  transform: translateY(-60%);
-}
-20% {
-  opacity: 0;
-}
-50% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-70% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-100% {
-  opacity: 1;
-  transform: translateY(0%);
-  transform: translateX(-100%);
-  opacity: 0;
-}
+  0% {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    transform: translateX(-100%);
+    opacity: 0;
+  }
 }
 
 @-o-keyframes slidein {
-0% {
-  opacity: 0;
-  transform: translateY(-60%);
-}
-20% {
-  opacity: 0;
-}
-50% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-70% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-100% {
-  opacity: 1;
-  transform: translateY(0%);
-  transform: translateX(-100%);
-  opacity: 0;
-}
+  0% {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    transform: translateX(-100%);
+    opacity: 0;
+  }
 }
 
 @-moz-keyframes slidein {
-0% {
-  opacity: 0;
-  transform: translateY(-60%);
-}
-20% {
-  opacity: 0;
-}
-50% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-70% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-100% {
-  opacity: 1;
-  transform: translateY(0%);
-  transform: translateX(-100%);
-  opacity: 0;
-}
+  0% {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    transform: translateX(-100%);
+    opacity: 0;
+  }
 }
 
 @-ms-keyframes slidein {
-0% {
-  opacity: 0;
-  transform: translateY(-60%);
-}
-20% {
-  opacity: 0;
-}
-50% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-70% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-100% {
-  opacity: 1;
-  transform: translateY(0%);
-  transform: translateX(-100%);
-  opacity: 0;
-}
+  0% {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    transform: translateX(-100%);
+    opacity: 0;
+  }
 }
 
 @keyframes slidein {
-0% {
-  opacity: 0;
-  transform: translateY(-60%);
-}
-20% {
-  opacity: 0;
-}
-50% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-70% {
-  opacity: 1;
-  transform: translateY(0%);
-}
-100% {
-  opacity: 1;
-  transform: translateY(0%);
-  transform: translateX(-100%);
-  opacity: 0;
-}
+  0% {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    transform: translateX(-100%);
+    opacity: 0;
+  }
 
 }
 
@@ -739,7 +763,7 @@ dialog {
   flex-direction: column;
   gap: 0.1rem;
   font-size: 0.45rem;
-  
+
 }
 
 .segundaColunaLinks a {
@@ -843,8 +867,8 @@ dialog {
 
 .dateRangeToggle button {
   background-color: #e5e5e5;
-  border: none; 
-  border-radius: 4px; 
+  border: none;
+  border-radius: 4px;
   padding: 8px 12px;
   cursor: pointer;
   transition: background-color 0.3s;
@@ -948,11 +972,11 @@ dialog {
   justify-content: center;
 }
 
-@media (max-width:641px)  {
+@media (max-width:641px) {
   .datePickerWrapper :global(.react-datepicker__time-container) {
     width: 19dvw;
   }
-  
+
   .datePickerWrapper :global(.react-datepicker__time) {
     justify-content: center;
     align-items: center;
@@ -981,11 +1005,11 @@ dialog {
 
 @media (min-width:320px) {}
 
-@media (min-width:481px)  {}
+@media (min-width:481px) {}
 
-@media (max-width:641px)  {}
+@media (max-width:641px) {}
 
-@media (min-width:961px)  {}
+@media (min-width:961px) {}
 
 @media (min-width:1024px) {}
 

@@ -1,0 +1,552 @@
+/*
+ * Responsividade da página de salas.
+ * Escopo restrito a .salas-page para não alterar outras telas.
+ */
+
+/* =========================================================
+   CONFIGURAÇÕES GERAIS
+========================================================= */
+
+.salas-page,
+.salas-page * {
+    box-sizing: border-box;
+}
+
+.salas-page {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: clamp(12px, 1.8vw, 28px);
+    overflow-x: clip;
+}
+
+/* =========================================================
+   CONTAINER PRINCIPAL
+========================================================= */
+
+.salas-page>.salas-page-container {
+    display: block;
+    width: 100% !important;
+    max-width: 1440px !important;
+    min-width: 0 !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    padding: clamp(12px, 1.5vw, 24px) !important;
+}
+
+/* Neutraliza os gutters negativos do Bootstrap. */
+
+.salas-page :global(.row) {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+.salas-page :global(.row)>[class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.salas-page .salas-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.salas-page .salas-card :global(.card-header) {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(12px, 1.5vw, 22px);
+}
+
+.salas-page .salas-card :global(.card-body) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0 !important;
+    padding: clamp(10px, 1.3vw, 20px);
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.salas-page .salas-card-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.salas-page .salas-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(16px, 1.2vw, 21px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.salas-card-title p {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    color: #212529;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.salas-page .salas-card-title span {
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 2px 9px;
+    color: #0d6efd;
+    background-color: #e7f1ff;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* =========================================================
+   BOTÃO ADICIONAR
+========================================================= */
+
+.salas-page .salas-add-button {
+    max-width: 100%;
+    min-height: 40px;
+    white-space: normal;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+.salas-page .salas-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(220px, auto);
+    align-items: end;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    padding-top: 18px;
+}
+
+.salas-page .salas-filter-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.salas-page .salas-filter-field label {
+    display: block;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #212529;
+    font-size: 14px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.salas-page .salas-control {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #212529 !important;
+    font-size: 14px;
+    outline-offset: 2px;
+}
+
+.salas-page .salas-control:focus {
+    border-color: #86b7fe !important;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* =========================================================
+   CHECKBOX
+========================================================= */
+
+.salas-page .salas-checkbox-field {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    margin: 0 !important;
+    padding: 0;
+}
+
+.salas-page .salas-checkbox-field input[type="checkbox"] {
+    display: block;
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #0d6efd;
+}
+
+.salas-page .salas-checkbox-field label {
+    display: block;
+    max-width: calc(100% - 30px);
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #212529;
+    font-size: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   TABELA
+========================================================= */
+
+/*
+ * A tabela mantém uma largura mínima legível.
+ * Em telas menores, somente o painel da tabela rola.
+ * A página não recebe rolagem horizontal.
+ */
+
+.salas-page .salas-table-wrapper {
+    display: block !important;
+    position: relative;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+}
+
+.salas-page .salas-table-wrapper :global(table) {
+    width: 100%;
+    min-width: 600px !important;
+    table-layout: auto;
+    margin: 0 !important;
+    border-collapse: collapse;
+    vertical-align: middle;
+}
+
+.salas-page .salas-table-wrapper :global(th),
+.salas-page .salas-table-wrapper :global(td) {
+    padding: 10px 12px;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.salas-page .salas-table-wrapper :global(th) {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.salas-page .salas-table-wrapper :global(td) {
+    font-size: 14px;
+}
+
+.salas-page .salas-table-wrapper :global(th:first-child),
+.salas-page .salas-table-wrapper :global(td:first-child) {
+    width: 80px;
+    min-width: 64px;
+}
+
+.salas-page .salas-table-wrapper :global(th:nth-child(2)),
+.salas-page .salas-table-wrapper :global(td:nth-child(2)) {
+    min-width: 180px;
+}
+
+.salas-page .salas-table-wrapper :global(th:last-child),
+.salas-page .salas-table-wrapper :global(td:last-child) {
+    width: 230px;
+    min-width: 200px;
+}
+
+/* =========================================================
+   AÇÕES DA TABELA
+========================================================= */
+
+.salas-page .salas-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.salas-page .salas-row-actions :global(.btn) {
+    margin: 0 !important;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   SALAS BLOQUEADAS
+========================================================= */
+
+.salas-page .salas-name-blocked {
+    color: #dc3545 !important;
+    font-weight: 500;
+}
+
+/* =========================================================
+   DATEPICKER / ELEMENTOS EXTERNOS
+========================================================= */
+
+.salas-page :global(.react-datepicker-popper) {
+    z-index: 1000;
+    max-width: calc(100vw - 24px);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+    .salas-page .salas-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .salas-page .salas-card-header-content {
+        align-items: flex-start;
+    }
+
+    .salas-page .salas-row-actions {
+        justify-content: flex-start;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+    .salas-page {
+        padding: 10px !important;
+    }
+
+    .salas-page>.salas-page-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 12px !important;
+        padding: 0 !important;
+        border-radius: 8px;
+        box-shadow: none;
+    }
+
+    .salas-page :global(.row),
+    .salas-page :global(.row)>[class*="col-"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+
+    .salas-page .salas-card {
+        border-radius: 8px;
+    }
+
+    .salas-page .salas-card :global(.card-header),
+    .salas-page .salas-card :global(.card-body) {
+        padding: 12px !important;
+    }
+
+    /* Cabeçalho */
+
+    .salas-page .salas-card-header-content {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .salas-page .salas-card-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        font-size: 16px;
+    }
+
+    /* Botão adicionar */
+
+    .salas-page .salas-add-button {
+        width: 100%;
+        min-height: 42px;
+        float: none !important;
+    }
+
+    /* Filtros */
+
+    .salas-page .salas-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding-top: 16px;
+    }
+
+    .salas-page .salas-filter-field {
+        width: 100% !important;
+    }
+
+    .salas-page .salas-filter-field label {
+        font-size: 13px;
+    }
+
+    .salas-page .salas-control {
+        width: 100% !important;
+        min-height: 42px !important;
+    }
+
+    /* Checkbox */
+
+    .salas-page .salas-checkbox-field {
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 38px;
+        gap: 10px;
+    }
+
+    .salas-page .salas-checkbox-field label {
+        font-size: 13px;
+    }
+
+    /* Tabela */
+
+    .salas-page .salas-table-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+    }
+
+    .salas-page .salas-table-wrapper :global(table) {
+        width: 600px !important;
+        min-width: 600px !important;
+        table-layout: auto;
+    }
+
+    .salas-page .salas-table-wrapper :global(th),
+    .salas-page .salas-table-wrapper :global(td) {
+        padding: 9px 10px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .salas-page .salas-table-wrapper :global(th:nth-child(2)),
+    .salas-page .salas-table-wrapper :global(td:nth-child(2)) {
+        min-width: 190px;
+    }
+
+    .salas-page .salas-table-wrapper :global(th:last-child),
+    .salas-page .salas-table-wrapper :global(td:last-child) {
+        min-width: 220px;
+    }
+
+    /* Ações */
+
+    .salas-page .salas-row-actions {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .salas-page .salas-row-actions :global(.btn) {
+        min-height: 32px;
+        white-space: nowrap;
+    }
+}
+
+/* =========================================================
+   TELAS MUITO PEQUENAS
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .salas-page {
+        padding: 8px !important;
+    }
+
+    .salas-page .salas-card :global(.card-header),
+    .salas-page .salas-card :global(.card-body) {
+        padding: 9px !important;
+    }
+
+    .salas-page .salas-card-title {
+        font-size: 15px;
+    }
+
+    .salas-page .salas-filters {
+        gap: 12px;
+    }
+
+    .salas-page .salas-control {
+        font-size: 13px;
+    }
+
+    .salas-page .salas-add-button {
+        font-size: 13px;
+    }
+}
+
+/* =========================================================
+   ACESSIBILIDADE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .salas-page *,
+    .salas-page *::before,
+    .salas-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

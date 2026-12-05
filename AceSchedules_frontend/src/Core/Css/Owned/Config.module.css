@@ -1,0 +1,543 @@
+/* =========================================
+   PÁGINA PRINCIPAL
+========================================= */
+
+.config-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+    padding: 32px 20px;
+    box-sizing: border-box;
+}
+
+.config-container {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    width: 100%;
+    max-width: 1150px;
+    min-height: 550px;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MENU LATERAL
+========================================= */
+
+.config-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 30px 20px;
+    background-color: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+}
+
+.config-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 14px;
+}
+
+.config-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px !important;
+    height: 100px !important;
+    color: #fff;
+    font-size: 2rem !important;
+    flex-shrink: 0;
+}
+
+.config-profile-name {
+    width: 100%;
+    margin: 0;
+    color: #212529;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.config-navigation {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 32px;
+}
+
+.config-navigation-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    color: #212529;
+    border-bottom: 1px solid #dee2e6;
+    border-left: 3px solid #0d6efd;
+    background-color: #eef4fb;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.config-navigation-link:hover {
+    color: #0d6efd;
+    background-color: #e7f1ff;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.config-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 36px 40px;
+    box-sizing: border-box;
+}
+
+.config-content-header {
+    margin-bottom: 28px;
+}
+
+.config-title {
+    margin: 0 0 8px;
+    color: #212529;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.config-description {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.config-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+    width: 100%;
+}
+
+.config-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.config-field label {
+    display: block;
+    margin: 0;
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.config-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 9px 12px;
+    color: #212529 !important;
+    background-color: #fff !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.config-input::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+.config-input:focus {
+    border-color: #86b7fe !important;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* =========================================
+   CAMPO DE SENHA
+========================================= */
+
+.config-password-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.config-password-wrapper .config-input {
+    padding-right: 44px;
+}
+
+.config-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: #6c757d;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 0.2s ease;
+}
+
+.config-password-toggle:hover {
+    color: #212529;
+}
+
+.config-password-toggle i {
+    font-size: 1rem;
+}
+
+/* =========================================
+   MENSAGENS DE VALIDAÇÃO
+========================================= */
+
+.config-field-message {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 2px;
+    font-size: 0.8rem;
+}
+
+.config-field-message :global(.p-message-wrapper) {
+    padding: 7px 9px;
+}
+
+.config-field-message :global(.p-message-text) {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FEEDBACK GERAL
+========================================= */
+
+.config-feedback {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.config-feedback-message {
+    width: fit-content;
+    max-width: 100%;
+}
+
+.config-feedback-message :global(.p-message-wrapper) {
+    padding: 10px 14px;
+}
+
+.config-feedback-message :global(.p-message-text) {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   BOTÕES DE AÇÃO
+========================================= */
+
+.config-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin-top: 32px;
+}
+
+.config-save-button,
+.config-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.config-save-button {
+    color: #fff;
+    background-color: #0d6efd;
+}
+
+.config-save-button:hover {
+    background-color: #0b5ed7;
+}
+
+.config-cancel-button {
+    color: #212529;
+    background-color: #e9ecef;
+}
+
+.config-cancel-button:hover {
+    background-color: #dee2e6;
+}
+
+.config-save-button:active,
+.config-cancel-button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   RESPONSIVIDADE - NOTEBOOKS
+========================================= */
+
+@media (max-width: 1100px) {
+    .config-container {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .config-content {
+        padding: 30px;
+    }
+
+    .config-form {
+        gap: 18px 16px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+    .config-page {
+        align-items: flex-start;
+        padding: 20px 14px;
+    }
+
+    .config-container {
+        grid-template-columns: 180px minmax(0, 1fr);
+        min-height: auto;
+    }
+
+    .config-sidebar {
+        padding: 24px 14px;
+    }
+
+    .config-avatar {
+        width: 82px !important;
+        height: 82px !important;
+        font-size: 1.7rem !important;
+    }
+
+    .config-profile-name {
+        font-size: 1rem;
+    }
+
+    .config-content {
+        padding: 26px 22px;
+    }
+
+    .config-title {
+        font-size: 1.3rem;
+    }
+
+    .config-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .config-actions {
+        margin-top: 26px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 576px) {
+    .config-page {
+        padding: 14px 10px 24px;
+    }
+
+    .config-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .config-sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px 16px 0;
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+        box-sizing: border-box;
+    }
+
+    .config-profile {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+    .config-avatar {
+        width: 66px !important;
+        height: 66px !important;
+        font-size: 1.4rem !important;
+    }
+
+    .config-profile-name {
+        width: auto;
+        flex: 1;
+        font-size: 1.05rem;
+        text-align: left;
+    }
+
+    .config-navigation {
+        margin-top: 16px;
+    }
+
+    .config-navigation-link {
+        min-height: 42px;
+        padding: 10px 12px;
+    }
+
+    .config-content {
+        width: 100%;
+        padding: 22px 16px;
+    }
+
+    .config-content-header {
+        margin-bottom: 22px;
+    }
+
+    .config-title {
+        font-size: 1.2rem;
+    }
+
+    .config-description {
+        font-size: 0.85rem;
+    }
+
+    .config-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .config-input {
+        height: 44px;
+        font-size: 0.9rem;
+    }
+
+    .config-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .config-save-button,
+    .config-cancel-button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .config-feedback-message {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+    .config-page {
+        padding: 10px 6px 20px;
+    }
+
+    .config-sidebar {
+        padding: 15px 12px 0;
+    }
+
+    .config-avatar {
+        width: 58px !important;
+        height: 58px !important;
+        font-size: 1.2rem !important;
+    }
+
+    .config-profile-name {
+        font-size: 0.95rem;
+    }
+
+    .config-content {
+        padding: 18px 12px;
+    }
+
+    .config-title {
+        font-size: 1.1rem;
+    }
+
+    .config-field label {
+        font-size: 0.85rem;
+    }
+
+    .config-input {
+        font-size: 0.85rem;
+    }
+
+    .config-save-button,
+    .config-cancel-button {
+        font-size: 0.85rem;
+    }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .config-page *,
+    .config-page *::before,
+    .config-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

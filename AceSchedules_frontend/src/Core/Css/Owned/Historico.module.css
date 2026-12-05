@@ -1,0 +1,471 @@
+/* =========================================
+   PÁGINA PRINCIPAL
+========================================= */
+
+.historico-page {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto;
+    padding: 24px 16px 40px;
+    box-sizing: border-box;
+}
+
+.historico-page-container {
+    width: 100%;
+    max-width: 85%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.historico-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: visible;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.historico-card-header {
+    width: 100%;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 8px 8px 0 0;
+    box-sizing: border-box;
+}
+
+.historico-card-title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.historico-card-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    color: #212529;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.historico-total {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 2px 9px;
+    color: #0d6efd;
+    background-color: #e7f1ff;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.historico-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.historico-filter-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.historico-filter-field label {
+    display: block;
+    margin: 0;
+    color: #212529;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* =========================================
+   DATE PICKER
+========================================= */
+
+.historico-datepicker {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 8px 11px;
+    color: #212529 !important;
+    background-color: #fff !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.historico-datepicker::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.historico-datepicker:focus {
+    border-color: #86b7fe !important;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* =========================================
+   SELECT DE SALAS
+========================================= */
+
+.historico-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 7px 10px;
+    color: #212529 !important;
+    background-color: #fff !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.historico-select:focus {
+    border-color: #86b7fe !important;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* =========================================
+   CORPO DOS CARDS
+========================================= */
+
+.historico-card-body {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   TABELAS
+========================================= */
+
+.historico-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.historico-table {
+    width: 100%;
+    min-width: 720px;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background-color: #fff;
+}
+
+.historico-table th,
+.historico-table td {
+    padding: 12px 14px;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.historico-table th {
+    color: #212529;
+    background-color: #f1f3f5;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: normal;
+}
+
+.historico-table td {
+    color: #343a40;
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+.historico-table tbody tr:nth-child(odd) {
+    background-color: #f8f9fa;
+}
+
+.historico-table tbody tr:hover {
+    background-color: #eef4fb;
+}
+
+.historico-id-cell {
+    width: 75px;
+    font-weight: 600;
+}
+
+.historico-empty {
+    padding: 24px !important;
+    color: #6c757d !important;
+    text-align: center !important;
+    font-size: 0.95rem !important;
+}
+
+/* =========================================
+   DATEPICKER - CALENDÁRIO
+========================================= */
+
+.historico-calendar {
+    font-family: inherit;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 7px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.historico-datepicker-popper {
+    z-index: 9999 !important;
+}
+
+.historico-datepicker-popper :global(.react-datepicker) {
+    font-family: inherit;
+    border-color: #dee2e6;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__header) {
+    background-color: #f8f9fa;
+    border-bottom-color: #dee2e6;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__current-month),
+.historico-datepicker-popper :global(.react-datepicker-time__header) {
+    color: #212529;
+    font-weight: 600;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__day-name) {
+    color: #495057;
+    font-weight: 500;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__day--selected),
+.historico-datepicker-popper :global(.react-datepicker__day--keyboard-selected),
+.historico-datepicker-popper :global(.react-datepicker__time-list-item--selected) {
+    color: #fff !important;
+    background-color: #0d6efd !important;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__day:hover),
+.historico-datepicker-popper :global(.react-datepicker__time-list-item:hover) {
+    background-color: #e7f1ff;
+}
+
+/* =========================================
+   RESPONSIVIDADE - NOTEBOOKS
+========================================= */
+
+@media (max-width: 1200px) {
+    .historico-page-container {
+        max-width: 94%;
+    }
+
+    .historico-card-header {
+        padding: 18px;
+    }
+
+    .historico-card-body {
+        padding: 18px;
+    }
+
+    .historico-filters {
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+    .historico-page {
+        padding: 18px 12px 30px;
+    }
+
+    .historico-page-container {
+        max-width: 100%;
+        gap: 20px;
+    }
+
+    .historico-card-header {
+        padding: 16px;
+    }
+
+    .historico-card-title {
+        font-size: 1.2rem;
+    }
+
+    .historico-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+    }
+
+    .historico-card-body {
+        padding: 14px;
+    }
+
+    .historico-table {
+        min-width: 700px;
+    }
+
+    .historico-table th,
+    .historico-table td {
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 576px) {
+    .historico-page {
+        padding: 14px 9px 24px;
+    }
+
+    .historico-page-container {
+        gap: 16px;
+    }
+
+    .historico-card {
+        border-radius: 6px;
+    }
+
+    .historico-card-header {
+        padding: 14px;
+    }
+
+    .historico-card-title {
+        font-size: 1.08rem;
+        gap: 6px;
+    }
+
+    .historico-total {
+        min-width: 25px;
+        min-height: 25px;
+        font-size: 0.82rem;
+    }
+
+    .historico-filters {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        margin-top: 16px;
+    }
+
+    .historico-filter-field label {
+        font-size: 0.85rem;
+    }
+
+    .historico-datepicker,
+    .historico-select {
+        height: 42px;
+        font-size: 0.9rem;
+    }
+
+    .historico-card-body {
+        padding: 10px;
+    }
+
+    .historico-table {
+        min-width: 680px;
+    }
+
+    .historico-table th,
+    .historico-table td {
+        padding: 9px;
+        font-size: 0.8rem;
+    }
+
+    .historico-empty {
+        padding: 18px !important;
+    }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+    .historico-page {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .historico-card-header {
+        padding: 12px;
+    }
+
+    .historico-card-body {
+        padding: 8px;
+    }
+
+    .historico-card-title {
+        font-size: 1rem;
+    }
+
+    .historico-table {
+        min-width: 650px;
+    }
+
+    .historico-table th,
+    .historico-table td {
+        padding: 8px;
+        font-size: 0.76rem;
+    }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .historico-page *,
+    .historico-page *::before,
+    .historico-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

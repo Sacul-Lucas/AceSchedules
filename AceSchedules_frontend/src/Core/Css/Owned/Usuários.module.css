@@ -1,0 +1,402 @@
+/* =========================================
+   CONTAINER PRINCIPAL
+========================================= */
+
+.usuarios-page {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+}
+
+.usuarios-page-container {
+    width: 100%;
+    max-width: 75%;
+    height: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   CARD PRINCIPAL
+========================================= */
+
+.usuarios-card {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.usuarios-card-header {
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+
+.usuarios-card-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.usuarios-card-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    color: #212529;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.usuarios-card-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 2px 9px;
+    color: #0d6efd;
+    background-color: #e7f1ff;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* =========================================
+   BOTÃO ADICIONAR
+========================================= */
+
+.usuarios-add-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 38px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.usuarios-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.usuarios-filter-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.usuarios-filter-label {
+    display: block;
+    margin: 0;
+    color: #212529;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.usuarios-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 7px 10px;
+    color: #212529 !important;
+    background-color: #fff !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    box-shadow: none;
+}
+
+.usuarios-control:focus {
+    border-color: #86b7fe !important;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15) !important;
+}
+
+/* =========================================
+   CORPO DO CARD
+========================================= */
+
+.usuarios-card-body {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   TABELA
+========================================= */
+
+.usuarios-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.usuarios-table {
+    width: 100%;
+    min-width: 750px;
+    margin-bottom: 0;
+    vertical-align: middle;
+    border-collapse: collapse;
+}
+
+.usuarios-table :global(th),
+.usuarios-table :global(td) {
+    padding: 12px 14px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.usuarios-table :global(th) {
+    color: #212529;
+    background-color: #f1f3f5;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.usuarios-table :global(td) {
+    color: #343a40;
+    font-size: 0.9rem;
+}
+
+.usuarios-table :global(tbody tr:hover) {
+    background-color: rgba(13, 110, 253, 0.035);
+}
+
+/* =========================================
+   AÇÕES DA TABELA
+========================================= */
+
+.usuarios-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 230px;
+}
+
+.usuarios-row-actions :global(.btn) {
+    flex-shrink: 0;
+    margin: 0;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    border-radius: 4px;
+}
+
+.usuarios-empty {
+    padding: 24px !important;
+    color: #6c757d !important;
+    text-align: center;
+    font-size: 0.95rem !important;
+}
+
+/* =========================================
+   RESPONSIVIDADE - NOTEBOOKS
+========================================= */
+
+@media (max-width: 1200px) {
+    .usuarios-page-container {
+        max-width: 90%;
+    }
+
+    .usuarios-filters {
+        gap: 12px;
+    }
+
+    .usuarios-card-header {
+        padding: 18px;
+    }
+
+    .usuarios-card-body {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+    .usuarios-page-container {
+        max-width: 96%;
+        margin-top: 16px !important;
+    }
+
+    .usuarios-card-header {
+        padding: 16px;
+    }
+
+    .usuarios-card-header-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .usuarios-card-title {
+        font-size: 1.15rem;
+    }
+
+    .usuarios-add-button {
+        width: 100%;
+    }
+
+    .usuarios-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .usuarios-card-body {
+        padding: 14px;
+    }
+
+    .usuarios-table :global(th),
+    .usuarios-table :global(td) {
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 576px) {
+    .usuarios-page-container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+        margin-top: 12px !important;
+    }
+
+    .usuarios-card {
+        border-radius: 6px;
+    }
+
+    .usuarios-card-header {
+        padding: 14px;
+    }
+
+    .usuarios-card-header-content {
+        gap: 14px;
+    }
+
+    .usuarios-card-title {
+        font-size: 1.05rem;
+    }
+
+    .usuarios-add-button {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    .usuarios-filters {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .usuarios-filter-label {
+        font-size: 0.85rem;
+    }
+
+    .usuarios-control {
+        min-height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .usuarios-card-body {
+        padding: 10px;
+    }
+
+    .usuarios-table {
+        min-width: 700px;
+    }
+
+    .usuarios-table :global(th),
+    .usuarios-table :global(td) {
+        padding: 9px;
+        font-size: 0.82rem;
+    }
+
+    .usuarios-row-actions {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        min-width: 230px;
+    }
+
+    .usuarios-row-actions :global(.btn) {
+        font-size: 0.75rem;
+        padding: 5px 8px;
+    }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 360px) {
+    .usuarios-page-container {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .usuarios-card-header {
+        padding: 12px;
+    }
+
+    .usuarios-card-body {
+        padding: 8px;
+    }
+
+    .usuarios-card-title {
+        font-size: 1rem;
+    }
+
+    .usuarios-add-button {
+        font-size: 0.85rem;
+    }
+
+    .usuarios-table {
+        min-width: 680px;
+    }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .usuarios-page *,
+    .usuarios-page *::before,
+    .usuarios-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
