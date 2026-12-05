@@ -236,11 +236,38 @@ export const CardReservationModal: React.FC<CardReservationModalProps> = ({
                                     minTime={minSelectableTime}
                                     maxTime={maxSelectableTime}
 
-                                    renderCustomHeader={({ date, decreaseMonth, increaseMonth }) => (
-                                        <div>
-                                            <button type="button" onClick={decreaseMonth} className="react-datepicker__navigation react-datepicker__navigation--previous" aria-label="Previous Month"><span className="react-datepicker__navigation-icon react-datepicker__navigation-icon--previous">{"<"}</span></button>
-                                            <h2 className="react-datepicker__current-month">{`${formatMonthWithCapital(date.toLocaleString('pt-BR', { month: 'long' }))} ${date.getFullYear()}`}</h2>
-                                            <button type="button" onClick={increaseMonth} className="react-datepicker__navigation react-datepicker__navigation--next react-datepicker__navigation--next--with-time" aria-label="Next Month"><span className="react-datepicker__navigation-icon react-datepicker__navigation-icon--next">{">"}</span></button>
+                                    renderCustomHeader={({
+                                        date,
+                                        decreaseMonth,
+                                        increaseMonth,
+                                    }) => (
+                                        <div className="d-flex align-items-center justify-content-between px-2">
+                                            <button
+                                                type="button"
+                                                onClick={decreaseMonth}
+                                                aria-label="Mês anterior"
+                                                className="btn btn-sm btn-light"
+                                            >
+                                                ‹
+                                            </button>
+
+                                            <h2 className="react-datepicker__current-month mb-0">
+                                                {formatMonthWithCapital(
+                                                    date.toLocaleString("pt-BR", {
+                                                        month: "long",
+                                                    })
+                                                )}{" "}
+                                                {date.getFullYear()}
+                                            </h2>
+
+                                            <button
+                                                type="button"
+                                                onClick={increaseMonth}
+                                                aria-label="Próximo mês"
+                                                className="btn btn-sm btn-light"
+                                            >
+                                                ›
+                                            </button>
                                         </div>
                                     )}
                                 />
@@ -267,11 +294,38 @@ export const CardReservationModal: React.FC<CardReservationModalProps> = ({
                                     }
                                     maxTime={startDate ? endOfMonth(startDate) : undefined}
 
-                                    renderCustomHeader={({ date, decreaseMonth, increaseMonth }) => (
-                                        <div>
-                                            <button type="button" onClick={decreaseMonth} className="react-datepicker__navigation react-datepicker__navigation--previous" aria-label="Previous Month"><span className="react-datepicker__navigation-icon react-datepicker__navigation-icon--previous">{"<"}</span></button>
-                                            <h2 className="react-datepicker__current-month">{`${formatMonthWithCapital(date.toLocaleString('pt-BR', { month: 'long' }))} ${date.getFullYear()}`}</h2>
-                                            <button type="button" onClick={increaseMonth} className="react-datepicker__navigation react-datepicker__navigation--next react-datepicker__navigation--next--with-time" aria-label="Next Month"><span className="react-datepicker__navigation-icon react-datepicker__navigation-icon--next">{">"}</span></button>
+                                    renderCustomHeader={({
+                                        date,
+                                        decreaseMonth,
+                                        increaseMonth,
+                                    }) => (
+                                        <div className="d-flex align-items-center justify-content-between px-2">
+                                            <button
+                                                type="button"
+                                                onClick={decreaseMonth}
+                                                aria-label="Mês anterior"
+                                                className="btn btn-sm btn-light"
+                                            >
+                                                ‹
+                                            </button>
+
+                                            <h2 className="react-datepicker__current-month mb-0">
+                                                {formatMonthWithCapital(
+                                                    date.toLocaleString("pt-BR", {
+                                                        month: "long",
+                                                    })
+                                                )}{" "}
+                                                {date.getFullYear()}
+                                            </h2>
+
+                                            <button
+                                                type="button"
+                                                onClick={increaseMonth}
+                                                aria-label="Próximo mês"
+                                                className="btn btn-sm btn-light"
+                                            >
+                                                ›
+                                            </button>
                                         </div>
                                     )}
                                 />

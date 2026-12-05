@@ -49,8 +49,23 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    overflow: hidden;
+    overflow: visible !important;
     border-radius: 8px;
+    position: relative;
+}
+
+.reservas-page .reservas-card .card-header,
+.reservas-page .reservas-card .card-body {
+    position: relative;
+    overflow: visible !important;
+}
+
+.reservas-page .reservas-datepicker-popper {
+    z-index: 99999 !important;
+}
+
+.reservas-page .react-datepicker-popper {
+    z-index: 99999 !important;
 }
 
 .reservas-page .reservas-card .card-header {
@@ -59,8 +74,8 @@
     padding: clamp(12px, 1.5vw, 22px);
 }
 
-.reservas-page .reservas-card .card-header h4,
-.reservas-page {
+/* Cabeçalho dos cards */
+.reservas-page .reservas-card .card-header h4 {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -70,6 +85,11 @@
     margin: 0;
     font-size: clamp(16px, 1.2vw, 21px);
     line-height: 1.4;
+}
+
+/* A página deve permanecer como bloco */
+.reservas-page {
+    display: block !important;
 }
 
 .reservas-card-title {
@@ -130,9 +150,179 @@
     overflow-wrap: anywhere;
 }
 
+/* =========================================
+   DATE PICKER
+========================================= */
+
+.reservas-datepicker {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 8px 11px;
+    color: #212529 !important;
+    background-color: #fff !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reservas-datepicker::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.reservas-datepicker:focus {
+    border-color: #86b7fe !important;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* =========================================
+   DATEPICKER - CALENDÁRIO
+========================================= */
+
+.reservas-calendar {
+    font-family: inherit;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 7px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.reservas-datepicker-popper {
+    z-index: 9999 !important;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker) {
+    font-family: inherit;
+    border-color: #dee2e6;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__header) {
+    background-color: #f8f9fa;
+    border-bottom-color: #dee2e6;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__current-month),
+.reservas-datepicker-popper :global(.react-datepicker-time__header) {
+    color: #212529;
+    font-weight: 600;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__day-name) {
+    color: #495057;
+    font-weight: 500;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__day--selected),
+.reservas-datepicker-popper :global(.react-datepicker__day--keyboard-selected),
+.reservas-datepicker-popper :global(.react-datepicker__time-list-item--selected) {
+    color: #fff !important;
+    background-color: #0d6efd !important;
+}
+
+.reservas-datepicker-popper :global(.react-datepicker__day:hover),
+.reservas-datepicker-popper :global(.react-datepicker__time-list-item:hover) {
+    background-color: #e7f1ff;
+}
+
+/* Calendário */
+.reservas-page .datePickerWrapper :global(.react-datepicker) {
+    max-width: calc(100vw - 24px);
+    font-family: inherit;
+    border: 1px solid #dee2e6;
+    border-radius: 7px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Navegação dos meses */
+.reservas-page .datePickerWrapper :global(.react-datepicker__navigation) {
+    width: 32px !important;
+    height: 32px !important;
+    top: 5px;
+    overflow: visible;
+    text-indent: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cabeçalho */
+.reservas-page .datePickerWrapper :global(.react-datepicker__header) {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Coluna de horários */
+.reservas-page .datePickerWrapper :global(.react-datepicker__time-container) {
+    width: 100px;
+    min-width: 100px;
+}
+
+.reservas-page .datePickerWrapper :global(.react-datepicker__time-box) {
+    width: 100% !important;
+}
+
+.reservas-page .datePickerWrapper :global(.react-datepicker__time-list) {
+    width: 100%;
+    padding: 0;
+}
+
+/* Horários selecionados */
+.reservas-page .datePickerWrapper :global(.react-datepicker__time-list-item--selected) {
+    color: #fff !important;
+    background-color: #0d6efd !important;
+}
+
+/* =========================================
+   DATEPICKER - INPUT E WRAPPER
+========================================= */
+
+.reservas-page .reservas-filter-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.reservas-page .datePickerWrapper,
+.reservas-page .reservas-filter-field :global(.react-datepicker-wrapper),
+.reservas-page .reservas-filter-field :global(.react-datepicker__input-container) {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.reservas-page .reservas-datepicker {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 42px;
+    padding: 8px 12px;
+    box-sizing: border-box !important;
+
+    color: #212529 !important;
+    background: #fff !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 5px !important;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.reservas-page .reservas-datepicker:focus {
+    border-color: #86b7fe !important;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
 .reservas-page .reservas-filter-field input,
 .reservas-page .reservas-filter-field select,
-.reservas-page .reservas-filter-field .reservas-control,
+.reservas-page .reservas-filter-field,
 .reservas-page .reservas-filter-field .react-datepicker-wrapper,
 .reservas-page .reservas-filter-field .react-datepicker__input-container,
 .reservas-page .reservas-filter-field .react-datepicker__input-container input {
@@ -281,8 +471,7 @@
         padding: 12px !important;
     }
 
-    .reservas-page .reservas-card .card-header h4,
-    .reservas-page .reservas-card-title {
+    .reservas-page .reservas-card .card-header h4 {
         align-items: flex-start;
         flex-direction: column;
         gap: 10px;
@@ -350,6 +539,13 @@
 
     .reservas-page .reservas-toggle-button {
         margin-top: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .reservas-datepicker {
+        height: 42px;
+        font-size: 0.9rem;
     }
 }
 

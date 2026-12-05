@@ -72,6 +72,11 @@ export const Historico = () => {
         setCurrentMonth(date);
     };
 
+    const formatMonthWithCapital = (month: string) => {
+        return month.charAt(0).toUpperCase() + month.slice(1);
+    };
+
+
     // =========================================
     // DATAS - RESERVAS PENDENTES
     // =========================================
@@ -314,6 +319,40 @@ export const Historico = () => {
                                         popperClassName={historicoStyles["historico-datepicker-popper"]}
                                         filterDate={isDateWithinMonth}
                                         onMonthChange={handleMonthChange}
+                                        renderCustomHeader={({
+                                            date,
+                                            decreaseMonth,
+                                            increaseMonth,
+                                        }) => (
+                                            <div className="d-flex align-items-center justify-content-between px-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={decreaseMonth}
+                                                    aria-label="Mês anterior"
+                                                    className="btn btn-sm btn-light"
+                                                >
+                                                    ‹
+                                                </button>
+
+                                                <h2 className="react-datepicker__current-month mb-0">
+                                                    {formatMonthWithCapital(
+                                                        date.toLocaleString("pt-BR", {
+                                                            month: "long",
+                                                        })
+                                                    )}{" "}
+                                                    {date.getFullYear()}
+                                                </h2>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={increaseMonth}
+                                                    aria-label="Próximo mês"
+                                                    className="btn btn-sm btn-light"
+                                                >
+                                                    ›
+                                                </button>
+                                            </div>
+                                        )}
                                     />
                                 </div>
 
@@ -349,6 +388,40 @@ export const Historico = () => {
                                                 ? endOfMonth(startDate)
                                                 : undefined
                                         }
+                                        renderCustomHeader={({
+                                            date,
+                                            decreaseMonth,
+                                            increaseMonth,
+                                        }) => (
+                                            <div className="d-flex align-items-center justify-content-between px-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={decreaseMonth}
+                                                    aria-label="Mês anterior"
+                                                    className="btn btn-sm btn-light"
+                                                >
+                                                    ‹
+                                                </button>
+
+                                                <h2 className="react-datepicker__current-month mb-0">
+                                                    {formatMonthWithCapital(
+                                                        date.toLocaleString("pt-BR", {
+                                                            month: "long",
+                                                        })
+                                                    )}{" "}
+                                                    {date.getFullYear()}
+                                                </h2>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={increaseMonth}
+                                                    aria-label="Próximo mês"
+                                                    className="btn btn-sm btn-light"
+                                                >
+                                                    ›
+                                                </button>
+                                            </div>
+                                        )}
                                     />
                                 </div>
 
@@ -450,6 +523,40 @@ export const Historico = () => {
                                         popperClassName={historicoStyles["historico-datepicker-popper"]}
                                         filterDate={isDateWithinMonth}
                                         onMonthChange={handleMonthChange}
+                                        renderCustomHeader={({
+                                            date,
+                                            decreaseMonth,
+                                            increaseMonth,
+                                        }) => (
+                                            <div className="d-flex align-items-center justify-content-between px-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={decreaseMonth}
+                                                    aria-label="Mês anterior"
+                                                    className="btn btn-sm btn-light"
+                                                >
+                                                    ‹
+                                                </button>
+
+                                                <h2 className="react-datepicker__current-month mb-0">
+                                                    {formatMonthWithCapital(
+                                                        date.toLocaleString("pt-BR", {
+                                                            month: "long",
+                                                        })
+                                                    )}{" "}
+                                                    {date.getFullYear()}
+                                                </h2>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={increaseMonth}
+                                                    aria-label="Próximo mês"
+                                                    className="btn btn-sm btn-light"
+                                                >
+                                                    ›
+                                                </button>
+                                            </div>
+                                        )}
                                     />
                                 </div>
 
@@ -485,6 +592,40 @@ export const Historico = () => {
                                                 ? endOfMonth(startDateAprov)
                                                 : undefined
                                         }
+                                        renderCustomHeader={({
+                                            date,
+                                            decreaseMonth,
+                                            increaseMonth,
+                                        }) => (
+                                            <div className="d-flex align-items-center justify-content-between px-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={decreaseMonth}
+                                                    aria-label="Mês anterior"
+                                                    className="btn btn-sm btn-light"
+                                                >
+                                                    ‹
+                                                </button>
+
+                                                <h2 className="react-datepicker__current-month mb-0">
+                                                    {formatMonthWithCapital(
+                                                        date.toLocaleString("pt-BR", {
+                                                            month: "long",
+                                                        })
+                                                    )}{" "}
+                                                    {date.getFullYear()}
+                                                </h2>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={increaseMonth}
+                                                    aria-label="Próximo mês"
+                                                    className="btn btn-sm btn-light"
+                                                >
+                                                    ›
+                                                </button>
+                                            </div>
+                                        )}
                                     />
                                 </div>
 

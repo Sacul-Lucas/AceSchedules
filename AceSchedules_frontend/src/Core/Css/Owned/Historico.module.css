@@ -111,37 +111,6 @@
 }
 
 /* =========================================
-   DATE PICKER
-========================================= */
-
-.historico-datepicker {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    height: 40px;
-    padding: 8px 11px;
-    color: #212529 !important;
-    background-color: #fff !important;
-    border: 1px solid #ced4da !important;
-    border-radius: 5px;
-    outline: none;
-    font-family: inherit;
-    font-size: 0.9rem;
-    box-sizing: border-box;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.historico-datepicker::placeholder {
-    color: #6c757d;
-    opacity: 1;
-}
-
-.historico-datepicker:focus {
-    border-color: #86b7fe !important;
-    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
-}
-
-/* =========================================
    SELECT DE SALAS
 ========================================= */
 
@@ -242,29 +211,87 @@
     font-size: 0.95rem !important;
 }
 
+
+/* =========================================
+   DATEPICKER - INPUT E WRAPPER
+========================================= */
+
+.historico-filter-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 7px;
+}
+
+/* Wrapper do React DatePicker */
+.historico-datepicker-wrapper,
+.historico-filter-field :global(.react-datepicker-wrapper),
+.historico-filter-field :global(.react-datepicker__input-container) {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Input */
+.historico-datepicker {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 42px !important;
+    padding: 8px 12px !important;
+
+    color: #212529 !important;
+    background-color: #fff !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 5px !important;
+
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    box-sizing: border-box !important;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.historico-datepicker::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.historico-datepicker:focus {
+    border-color: #86b7fe !important;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
 /* =========================================
    DATEPICKER - CALENDÁRIO
 ========================================= */
 
-.historico-calendar {
+.historico-datepicker-popper {
+    z-index: 99999 !important;
+    max-width: calc(100vw - 24px);
+}
+
+.historico-datepicker-popper :global(.react-datepicker) {
+    display: flex;
+    max-width: calc(100vw - 24px);
     font-family: inherit;
     border: 1px solid #dee2e6 !important;
     border-radius: 7px !important;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
 }
 
-.historico-datepicker-popper {
-    z-index: 9999 !important;
-}
-
-.historico-datepicker-popper :global(.react-datepicker) {
-    font-family: inherit;
-    border-color: #dee2e6;
-}
-
+/* Cabeçalho */
 .historico-datepicker-popper :global(.react-datepicker__header) {
     background-color: #f8f9fa;
-    border-bottom-color: #dee2e6;
+    border-bottom: 1px solid #dee2e6;
 }
 
 .historico-datepicker-popper :global(.react-datepicker__current-month),
@@ -278,14 +305,73 @@
     font-weight: 500;
 }
 
+/* Navegação dos meses */
+.historico-datepicker-popper :global(.react-datepicker__navigation) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px !important;
+    height: 32px !important;
+    top: 5px;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__navigation--previous) {
+    left: 5px !important;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__navigation--next) {
+    right: 5px !important;
+}
+
+/* Dias selecionados */
 .historico-datepicker-popper :global(.react-datepicker__day--selected),
-.historico-datepicker-popper :global(.react-datepicker__day--keyboard-selected),
-.historico-datepicker-popper :global(.react-datepicker__time-list-item--selected) {
+.historico-datepicker-popper :global(.react-datepicker__day--keyboard-selected) {
     color: #fff !important;
     background-color: #0d6efd !important;
 }
 
-.historico-datepicker-popper :global(.react-datepicker__day:hover),
+.historico-datepicker-popper :global(.react-datepicker__day:hover) {
+    background-color: #e7f1ff;
+}
+
+/* =========================================
+   DATEPICKER - LISTA DE HORÁRIOS
+========================================= */
+
+.historico-datepicker-popper :global(.react-datepicker__time-container) {
+    width: 100px !important;
+    min-width: 100px !important;
+    border-left: 1px solid #dee2e6;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__time-box) {
+    width: 100% !important;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__time-list) {
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__time-list-item) {
+    height: auto !important;
+    padding: 8px 5px !important;
+    font-size: 13px;
+    text-align: center;
+}
+
+.historico-datepicker-popper :global(.react-datepicker__time-list-item--selected) {
+    color: #fff !important;
+    background-color: #0d6efd !important;
+    font-weight: 600;
+}
+
 .historico-datepicker-popper :global(.react-datepicker__time-list-item:hover) {
     background-color: #e7f1ff;
 }
@@ -418,6 +504,29 @@
 
     .historico-empty {
         padding: 18px !important;
+    }
+
+    .historico-datepicker {
+        height: 42px !important;
+        font-size: 14px;
+    }
+
+    .historico-datepicker-popper {
+        max-width: calc(100vw - 16px);
+    }
+
+    .historico-datepicker-popper :global(.react-datepicker) {
+        max-width: calc(100vw - 16px);
+    }
+
+    .historico-datepicker-popper :global(.react-datepicker__time-container) {
+        width: 90px !important;
+        min-width: 90px !important;
+    }
+
+    .historico-datepicker-popper :global(.react-datepicker__time-list-item) {
+        font-size: 12px;
+        padding: 8px 3px !important;
     }
 }
 
